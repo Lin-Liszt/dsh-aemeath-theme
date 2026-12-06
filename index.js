@@ -661,6 +661,15 @@ export async function sampleSystem() {
 /**
  * @param {import('@deepseek-ai/cordis').Context} ctx plugin context.
  */
+/**
+ * Early boot screen: injected into the served index.html before the app boots, so the shell's own
+ * dark startup page never shows. Wallpaper video + a thin progress bar; removes itself once the
+ * app root has painted (hard 9 s guard). Falls back to the stock page and the client splash
+ * when index-inject is unavailable.
+ */
+const EARLY_BOOT_STYLE = "html.aem-early,html.aem-early body{overflow:hidden!important}\n#aem-early{position:fixed;inset:0;z-index:2147483000;overflow:hidden;opacity:1;transition:opacity .7s ease;\n  background:radial-gradient(120% 90% at 60% 30%,#fff6fb,#ffe9f3 70%,#e9f6ff)}\n#aem-early video{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;filter:contrast(1.03) saturate(1.04)}\n#aem-early .aem-early-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,14,30,.04),rgba(24,14,30,.30))}\n#aem-early .aem-early-tag{position:absolute;left:clamp(28px,6vw,96px);bottom:calc(clamp(28px,6vh,64px) + 34px);\n  color:rgba(255,255,255,.94);font:italic 500 clamp(18px,1.6vw,26px)/1.6 \"STXingkai\",\"华文行楷\",\"KaiTi\",serif;\n  letter-spacing:.1em;text-shadow:0 1px 12px rgba(0,0,0,.35)}\n#aem-early .aem-early-bar{position:absolute;left:clamp(28px,6vw,96px);right:clamp(28px,6vw,96px);bottom:clamp(28px,6vh,64px);\n  height:2px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}\n#aem-early .aem-early-bar i{display:block;height:100%;width:0;border-radius:2px;\n  background:linear-gradient(90deg,#ffd0e6,#e6d4fb 48%,#bfe3ff);box-shadow:0 0 12px rgba(200,170,255,.8);\n  animation:aem-boot-fill 3.4s cubic-bezier(.16,.6,.2,1) forwards}\n@keyframes aem-boot-fill{0%{width:2%}55%{width:72%}100%{width:100%}}\n#aem-early .aem-early-meta{position:absolute;right:clamp(28px,6vw,96px);bottom:calc(clamp(28px,6vh,64px) + 12px);\n  color:rgba(255,255,255,.72);font:500 11px/1 \"JetBrains Mono\",Consolas,monospace;letter-spacing:.24em}\n#aem-early.aem-early-out{opacity:0}";
+const EARLY_BOOT_SCRIPT = "(function(){\n  if (window.__DSH_AEMEATH_EARLY__ || document.getElementById(\"aem-early\")) return;\n  window.__DSH_AEMEATH_EARLY__=true;\n  var root=document.documentElement,start=Date.now(),done=false,el=null;\n  root.classList.add(\"aem-early\");\n  function finish(){if(done)return;done=true;\n    if(el){el.classList.add(\"aem-early-out\");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);root.classList.remove(\"aem-early\");},800);}\n    else{root.classList.remove(\"aem-early\");}}\n  function build(){\n    if(el)return;\n    el=document.createElement(\"div\");el.id=\"aem-early\";\n    el.innerHTML='<video src=\"/aemeath-theme/bg-1.mp4\" autoplay muted loop playsinline preload=\"auto\"></video>'\n      +'<div class=\"aem-early-veil\"></div>'\n      +'<div class=\"aem-early-tag\">但愿我会让你感到骄傲，但愿我没有让你失望</div>'\n      +'<div class=\"aem-early-meta\">AEMEATH · BOOT</div>'\n      +'<div class=\"aem-early-bar\"><i></i></div>';\n    (document.body||root).appendChild(el);\n    var guard=setTimeout(finish,9000);\n    function watch(){var app=document.getElementById(\"root\");\n      if(app&&app.childElementCount>0){clearTimeout(guard);\n        var wait=Math.max(2400,Date.now()-start+1000);\n        setTimeout(finish,Math.max(0,wait-(Date.now()-start)));return;}\n      setTimeout(watch,150);}\n    watch();\n  }\n  if(document.body)build();else document.addEventListener(\"DOMContentLoaded\",build);\n})();";
+
 export function apply(ctx) {
   /*
    * Persona: contribute the card as a system-prompt section. `text` is a function, so it is read
@@ -1045,6 +1054,25 @@ export function apply(ctx) {
           });
         },
       });
+      /* Early boot: cover the shell's startup page with the wallpaper + progress bar. Guarded:
+       * if the contribution or the script ever fails, the stock boot stays as-is. */
+      try {
+        child.on('webserver/index-inject', function (table) {
+          try {
+            if (!table || typeof table.push !== 'function') return;
+            table.push({ kind: 'style', text: EARLY_BOOT_STYLE });
+            table.push({ kind: 'script', placement: 'body', text: EARLY_BOOT_SCRIPT });
+          } catch (error) {
+            /* ignore */
+          }
+        });
+      } catch (error) {
+        try {
+          ctx.logger?.warn?.(`[${NAME}] early boot contribution skipped: ${String(error)}`);
+        } catch {
+          /* ignore */
+        }
+      }
       return () => {
         for (const disposeScene of sceneDisposers) disposeScene();
         disposeFont();

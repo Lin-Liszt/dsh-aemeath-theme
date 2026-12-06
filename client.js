@@ -79,17 +79,49 @@ window.__ModuleLoader__.load({
     const BOOT_SRC = '/aemeath-theme/boot.mp4';
     function bootSrcFor() { return BOOT_SRC; }
     const SPLASH_CSS = [
-      '#aem-splash{position:fixed;inset:0;z-index:2147483600;background:#05070f;cursor:pointer;',
-      '  display:flex;align-items:center;justify-content:center;opacity:1;',
-      '  transition:opacity .32s ease-out}',
+      '#aem-splash{position:fixed;inset:0;z-index:2147483600;overflow:hidden;background:#F2E8F8;cursor:pointer;opacity:1;transition:opacity .5s ease}',
       '#aem-splash.is-done{opacity:0;pointer-events:none}',
-      '#aem-splash video{width:100%;height:100%;object-fit:contain;display:block;background:#05070f}',
-      '#aem-splash .aem-splash-hint{position:absolute;right:18px;bottom:16px;',
-      '  font:12px/1 "AemeathPixel","SimSun",sans-serif;color:#cfc7ef;opacity:.72;',
-      '  text-shadow:0 1px 2px rgba(0,0,0,.7)}',
-      '#aem-splash .aem-splash-fade{position:absolute;inset:0;width:100%;height:100%;',
-      '  display:block;pointer-events:none;image-rendering:pixelated}',
-        ].join('\n');
+      '#aem-splash .aem-splash-media{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;object-position:62% 40%;display:block;background:#F2E8F8;',
+      '  filter:contrast(1.05) saturate(1.04);animation:aem-splash-drift 10s cubic-bezier(.2,.4,.3,1) both;',
+      '  transition:opacity 1.1s cubic-bezier(.4,0,.2,1),transform 1.4s ease}',
+      '@keyframes aem-splash-drift{from{transform:scale(1.015)}to{transform:scale(1.07)}}',
+      '#aem-splash .aem-splash-veil{position:absolute;inset:0;pointer-events:none;transition:opacity 1.1s ease;background:',
+      '  linear-gradient(90deg,rgba(40,20,52,.5) 0%,rgba(40,20,52,.16) 36%,rgba(40,20,52,0) 62%),',
+      '  radial-gradient(120% 100% at 50% 104%,rgba(40,20,52,.42),rgba(40,20,52,0) 58%)}',
+      '#aem-splash .aem-splash-flash{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;',
+      '  background:radial-gradient(68% 58% at 64% 42%,rgba(255,255,255,.92),rgba(226,212,244,.3) 46%,rgba(180,156,222,0) 76%);',
+      '  animation:aem-splash-flash 1.2s cubic-bezier(.1,.6,.2,1) 1.3s both}',
+      '@keyframes aem-splash-flash{0%{opacity:0}16%{opacity:.85}100%{opacity:0}}',
+      '#aem-splash .aem-splash-bloom{position:absolute;inset:0;pointer-events:none;opacity:0;',
+      '  background:radial-gradient(60% 52% at 56% 46%,rgba(255,255,255,.92),rgba(228,208,246,.48) 44%,rgba(242,232,248,0) 78%)}',
+      '#aem-splash .aem-splash-petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}',
+      '#aem-splash .aem-splash-petals i{position:absolute;left:var(--x);bottom:-8%;width:var(--w);height:var(--h);opacity:0;',
+      '  border-radius:60% 40% 55% 45%/55% 45% 60% 40%;background:linear-gradient(160deg,#ffffff,#f6dcee);',
+      '  box-shadow:0 0 10px rgba(255,255,255,.45)}',
+      '#aem-splash .aem-splash-copy{position:absolute;left:clamp(34px,7vw,132px);bottom:clamp(56px,14vh,148px);color:#fff;',
+      '  font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;text-shadow:0 2px 18px rgba(60,30,70,.55);',
+      '  transition:opacity .55s ease,transform .55s ease}',
+      '#aem-splash .aem-splash-copy .k{display:block;font-family:"JetBrains Mono","Cascadia Code",monospace;font-size:11px;letter-spacing:.36em;',
+      '  color:rgba(255,255,255,.82);opacity:0;animation:aem-splash-fade .8s ease .95s both}',
+      '#aem-splash .aem-splash-copy .k::after{content:"";display:block;width:56px;height:1px;margin-top:10px;background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,0))}',
+      '#aem-splash .aem-splash-copy b{display:flex;gap:.06em;margin:16px 0 10px;font-size:clamp(44px,5.4vw,74px);font-weight:600;letter-spacing:.14em;line-height:1.05}',
+      '#aem-splash .aem-splash-copy b span{display:inline-block;opacity:0;transform:translateY(26px);filter:blur(6px);animation:aem-splash-char .9s cubic-bezier(.16,1,.3,1) both}',
+      '#aem-splash .aem-splash-copy b span:nth-child(1){animation-delay:1.12s}',
+      '#aem-splash .aem-splash-copy b span:nth-child(2){animation-delay:1.26s}',
+      '@keyframes aem-splash-char{to{opacity:1;transform:none;filter:none}}',
+      '#aem-splash .aem-splash-copy i{display:block;font-style:normal;font-family:"MiSans","Microsoft YaHei",sans-serif;font-size:12.5px;letter-spacing:.34em;color:rgba(255,255,255,.78);opacity:0;animation:aem-splash-fade .8s ease 1.7s both}',
+      '#aem-splash .aem-splash-copy em{display:block;margin-top:14px;font-style:normal;font-size:13px;letter-spacing:.1em;color:rgba(255,240,250,.8);opacity:0;animation:aem-splash-fade .9s ease 2.05s both}',
+      '@keyframes aem-splash-fade{to{opacity:1}}',
+      '#aem-splash[data-outro="true"] .aem-splash-copy{opacity:0;transform:translateY(34px)}',
+      '#aem-splash[data-outro="true"]{background:transparent}',
+      '#aem-splash[data-outro="true"] .aem-splash-media{opacity:0;transform:scale(1.08)}',
+      '#aem-splash[data-outro="true"] .aem-splash-veil{opacity:0}',
+      '#aem-splash[data-outro="true"] .aem-splash-bloom{animation:aem-splash-bloom 1.15s ease both}',
+      '@keyframes aem-splash-bloom{0%{opacity:0;transform:scale(.99)}28%{opacity:.85}100%{opacity:0;transform:scale(1.06)}}',
+      '#aem-splash[data-outro="true"] .aem-splash-petals i{animation:aem-splash-petal var(--t) cubic-bezier(.3,.6,.4,1) both;animation-delay:var(--d)}',
+      '@keyframes aem-splash-petal{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}10%{opacity:.9}100%{opacity:0;transform:translate3d(var(--dx),-118vh,0) rotate(var(--rot))}}',
+      '#aem-splash .aem-splash-copy b span:nth-child(3){animation-delay:1.40s}',
+    ].join('\n');
     let splashShown = false;
     const BACKDROP_CSS = [
       '#aem-backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;',
@@ -249,24 +281,12 @@ window.__ModuleLoader__.load({
      */
     const FRAME_CSS = [
       '#aem-frame{position:fixed;inset:0;z-index:2147483000;pointer-events:none;',
-      '  box-shadow:',
-      /* outer contour, then a light-from-above-left bevel, then the lavender band and its inner rim */
-      '    inset 0 0 0 1px #3a1f33,',
-      '    inset 3px 0 0 rgba(255,255,255,.95),',
-      '    inset 0 3px 0 rgba(255,255,255,.95),',
-      '    inset -3px 0 0 rgba(18,10,48,.88),',
-      '    inset 0 -3px 0 rgba(18,10,48,.88),',
-      '    inset 0 0 0 4px rgba(255,255,255,.45),',
-      '    inset 0 0 0 9px #b3a5e0,',
-      '    inset 0 0 0 10px rgba(255,255,255,.8),',
-      '    inset 0 0 0 11px #6f61b0}',
+      '  box-shadow:none !important}',
       /* Thicker title-bar band across the top edge, embossed like the reference chrome. */
       '#aem-frame .aem-frame-top{position:absolute;left:0;right:0;top:0;height:40px;',
-      '  background:linear-gradient(180deg,#f2ecff 0%,#cfc4f2 30%,#b3a3e2 74%,#8f7dc4 100%);',
-      '  border-bottom:1px solid #3a1f33;',
-      '  box-shadow:inset 0 3px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(58,42,110,.72),',
-      '    inset 3px 0 0 rgba(255,255,255,.6),inset -3px 0 0 rgba(58,42,110,.55),',
-      '    0 8px 16px -9px rgba(0,0,0,.6)}',
+      '  background:rgba(255,255,255,.10) !important;',
+      '  border-bottom:1px solid rgba(255,255,255,.6) !important;',
+      '  box-shadow:none !important}',
       /* Left icon square, like the window icon in the reference title bar. */
       '#aem-frame .aem-frame-avatar{position:absolute;left:9px;top:10px;width:20px;height:20px;',
       '  border:1px solid #3a1f33;border-radius:2px;background:#fff;overflow:hidden;',
@@ -305,7 +325,8 @@ window.__ModuleLoader__.load({
        * Width = 3 × 46px caption buttons at 100% scaling; adjust if the display scale differs.
        */
       '#aem-frame .aem-winctl-back{position:absolute;right:0;top:0;width:138px;height:40px;',
-      '  background:linear-gradient(180deg,#221b40 0%,#181232 55%,#120d28 100%);',
+      '  background:rgba(255,255,255,.72) !important;backdrop-filter:none !important;',
+      '  -webkit-backdrop-filter:none !important;',
       '  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.1),',
       '    inset 1px 0 0 rgba(255,255,255,.22)}',
       /*
@@ -340,7 +361,8 @@ window.__ModuleLoader__.load({
       '#aem-frame .aem-status{position:absolute;left:50%;top:5px;transform:translateX(-50%);',
       '  width:min(52%,calc(100vw - 560px),980px);height:30px;display:flex;align-items:center;justify-content:center;',
       '  padding:0 22px;box-sizing:border-box;overflow:hidden;',
-      '  background:linear-gradient(180deg,#221b40 0%,#181232 55%,#120d28 100%);',
+      '  background:rgba(255,255,255,.72) !important;backdrop-filter:none !important;',
+      '  -webkit-backdrop-filter:none !important;',
       /* Full pill: radius = half of the 30px height. A larger radius is clamped by CSS anyway. */
       '  border-radius:15px;',
       /* No inner glow: only the 1px bevels and the drop shadow remain. */
@@ -351,8 +373,8 @@ window.__ModuleLoader__.load({
       '  font:15px/1.2 "Microsoft YaHei","MS YaHei","PingFang SC","SimHei",sans-serif;letter-spacing:0;',
       /* `min-width:0` lets the text shrink so the dial key can hold its seat without being overlapped. */
       '  flex:1 1 auto;min-width:0;text-align:center;',
-      '  color:#e2dcfb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;',
-      '  text-shadow:0 0 6px rgba(176,158,236,.45),0 1px 0 rgba(0,0,0,.5)}',
+      '  color:#3a1f33;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;',
+      '  text-shadow:0 1px 0 rgba(255,255,255,.8)}',
       /* Blinking caret while a line is being typed out. */
       '#aem-frame .aem-status span.is-typing::after{content:"\\258c";margin-left:2px;',
       '  opacity:.85;animation:aem-caret 1s steps(1) infinite}',
@@ -434,10 +456,30 @@ window.__ModuleLoader__.load({
        * Only colours/typography are overridden here — the grid, paddings and control wiring stay
        * the host's, and the window buttons the reference art has are deliberately not added.
        */
-      '.an3WzG_header{background:linear-gradient(90deg,#f6b6d4,#c9a6f0 52%,#8fdcf0) !important;',
-      /* Starlight band: a lit top edge and a soft lavender shade instead of the XP bevel. */
-      '  border-bottom:1px solid rgba(255,255,255,.7) !important;',
-      '  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(120,90,150,.22) !important}',
+      '.an3WzG_header{background:rgba(255,255,255,.14) !important;',
+      '  backdrop-filter:blur(2px) saturate(130%) !important;',
+      '  -webkit-backdrop-filter:blur(2px) saturate(130%) !important;',
+      '  border-bottom:1px solid rgba(255,255,255,.55) !important;',
+      '  box-shadow:0 8px 22px -24px rgba(58,31,51,.3),inset 0 1px 0 rgba(255,255,255,.6) !important}',
+      '[data-windows-titlebar] .mP3x-q_frame{background:transparent !important}',
+      '[data-windows-titlebar] .mP3x-q_frame:before{background:transparent !important}',
+      '#aem-frame .aem-frame-avatar{display:none !important}',
+      'html body,html body[data-ds-dark-theme]{--dsw-alias-bg-base:rgba(0,0,0,0) !important}',
+      '#root{background:transparent !important}',
+      '#aem-frame .aem-dial-key{display:none !important}',
+      '  letter-spacing:.06em;text-align:center;padding:14px 0 2px}',
+      '  color:rgba(58,31,51,.62);text-align:center}',
+      '.wtg9ga_root [class*="avatar"] img,.wtg9ga_root [class*="Avatar"] img,',
+      '.wtg9ga_root [class*="avatar"] svg,.wtg9ga_root [class*="Avatar"] svg{',
+      '  padding:2px !important;box-sizing:content-box;border-radius:50% !important;',
+      '  background:linear-gradient(140deg,#9fe6ff,#c9a6f0 55%,#f2a9ce) !important;',
+      '  filter:drop-shadow(0 0 5px rgba(143,220,240,.5)) drop-shadow(0 0 9px rgba(242,169,206,.4))}',
+      '.aem-wall-btn{position:absolute;left:14px;bottom:96px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;',
+      '  z-index:6;pointer-events:auto;cursor:pointer;border:1px solid rgba(255,255,255,.75);border-radius:6px;',
+      '  background:rgba(255,255,255,.42);color:#4c3b5e;font:12px/1 "AemeathPixel","SimSun",monospace;',
+      '  box-shadow:inset 0 1px 0 #fff,0 2px 6px -4px rgba(58,31,51,.5);transition:background .15s,transform .12s}',
+      '.aem-wall-btn:hover{background:rgba(255,255,255,.78)}',
+      '.aem-wall-btn:active{transform:scale(.94)}',
       '.an3WzG_crumb,.an3WzG_crumbCurrent,.an3WzG_crumbSep{color:#3a1f33 !important}',
       '.an3WzG_crumb{font-family:"AemeathPixel","Zpix","SimSun",monospace !important;',
       '  font-size:13px !important;letter-spacing:.04em}',
@@ -599,10 +641,10 @@ window.__ModuleLoader__.load({
       '  background:linear-gradient(180deg,#b6a8e4 0%,#9887d2 52%,#8070bd 100%) !important}',
       '.wtg9ga_newSession *{color:#fff !important}',
       /* Swap the shipped plus glyph for the pixel floppy; the label keeps its own layout. */
-      '.wtg9ga_newSessionContent{--aem-floppy:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFIklEQVR4nK1XS0hzRxSeezPxHYlaMT5+i0ENWvgRtUUQiiJSUMFNFYpQqxs33RXciqjgzlREF6ILyUKUivu6caMLpaBStKILAz4wPkl833tTvul/wmRM/rbRA5d778ycc745zxmNMcZ8Pt+3Pp9vNRAIPDudzqTW1tav3W532uTk5OrZ2ZmhaRrHunA4zDRNY0T4xphMtAbvpKQkPGHDMLTy8nL/8vLyl6FQCHOapmmCkU9MTPywsrJSsrGxwYLBoJ6RkcGqq6t/vLi4uN3f32cvLy9aamoqsywrSjEBgSLTNCNAbDab+Mbb7/ezm5sbjXOOsS+8Xu9Ppmn+qWnaHwMDA+HBwUFLa2xsDG9vb7OamhqhBIu3traYw+FgXV1drKysjHk8HgCJ2j0ph6K0tDSm67rgv7u7E2uzsrLY2NgYm5mZYQ0NDezh4cHc2dmx9fT0/DY9Pf394+OjbWFhgfHz83MTKC3L0g3DEIKCwaAF4YZh6E9PT+zx8fEVACiz2+3s+PiYzc/PCzAAD9AA//DwIHiwDnLtdruen59vbm5uftPc3Px7Z2fnz52dnX9xzrkNSsm0IF3XdQhTd6wS1tzc3LDFxcXIWHt7O3M6nVGx8SkeNI/HY9ve3v5wcHDwoa2t7bvV1dUcEVyqon9TrIJAsEFJcnKycEk8GQjA0tJSILNGRkZ+ra2tZVxGmQiBjwJUDsZY9AkUMsDm9/vDOTk5/wCIx4Rx+Yk1R4IBglxJoOS0VS3COddgOQEAjHJOI2ggACbFIgSbKoSCEGMINhCCFS4BH9I5JSXlFVD1zSmP5Z1kZ2cL5r29PQEuMzOTPT8/RwGgQgO/lpeXRwDd3t6K74uLCxYIBISsWAULOkXaqz7CREVFhUgjn88nchhgkN9kYhkExvr6+iL/l5eXDEVtamqKud1uVldXJ2SpAAgUjxUoMCkEV1dXizSbm5uLspLqDrUSgreqqkoUKNSRz2UVjxUgNJaXl8cODw/ZwcFBpMTK87JpKeAABlUQlZViSeZR+bmqmCoaJiGgpKREmFKu/fFA0zxlAeQQ4R/gVDlcbSww38nJifAbBaUaRPSvBmWsndI/4sjlcr1yFVeRg05PT4XvkU6yCVWh9FDOq/MEEhkEt+Tn54u18npODEAExUdHRyLii4qK2OjoqHCDHP3/pWLKFgNvf3+/kL22tibcWVBQENkwJ39RAEF5fX09q6ysZIWFhQmXaNkCLS0tbHd3VwCQsykqCOX06u7uFgCwe2ouiRI219vby3DmWF9fj+ggN3AVAAZR3fAgh2HCRK0gV0xYVs2gCABVgYhOzkUJVqvf/yXsFBkVS07MSihP3t/fv9kCsTJEJh4vb8GI9HkPC8AFscZFEKolVT5s5ubmvgsA+F8dg/xIOwahlcoRj3S5vr5+FwB03gBBBwocEccklKHhoJXKpRn0Fv8Tv2xhnBGQ3jTOyd+4hESlB+cMF5K3WoCCWQaAwwoB0IEG6TY8PMyam5s/22QSBQCijaAqDg0NsfT0dGF5blmWgeuX3++3oQGRRQCMOuJbiJoPNbWrqyvRb56enkzDMMI8KyuL4wSEIxT5HycZIIx1DEsEAA6odH1DP8Bjt9ttOC/ypqamX9xu91dLS0u9oVAIVzJ9fHxcAIjXiuncoJ6IVJJuWrjukbyww+HQOjo6JoqLi/fECq/X+3F2dnbr6urK4pyL+yBcQILjCZerZLw15FKkHw4lpmlaLpdLHxwc/Nja2rrzN0mxjCYOmnaQAAAAAElFTkSuQmCC")}',
+      '.wtg9ga_newSessionContent{--aem-icon:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjE2IiB5Mj0iMTYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZmU2ZmYiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2M5YTZmMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YyYTljZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjZykiIGQ9Ik04IDFsMS4yIDUuOEwxNSA4bC01LjggMS4yTDggMTUgNi44IDkuMiAxIDhsNS44LTEuMnoiLz48L3N2Zz4=")}',
       '.wtg9ga_newSessionContent > svg{display:none !important}',
       '.wtg9ga_newSessionContent::before{content:"";flex:0 0 auto;width:16px;height:16px;',
-      '  background:var(--aem-floppy) center/contain no-repeat}',
+      '  background:var(--aem-icon) center/contain no-repeat}',
       /* Sidebar wordmark: the pixel "aemeath" art stands in for the shipped brand text. */
       '.aem-brand-row{display:flex;align-items:center;gap:7px;min-width:0}',
       '.aem-brand{display:block;height:26px;width:auto;max-width:100%;transform:translateY(2px)}',
@@ -629,12 +671,12 @@ window.__ModuleLoader__.load({
       /* Composition: pixel wordmark + the slogan pill, one row (the banner attempt is reverted). */
       '.wtg9ga_brandName{display:flex;align-items:center;gap:6px;width:196px;height:26px}',
       /* Aemeath wordmark, back on the plaque */
-      '.wtg9ga_brandName::after{content:"";order:1;flex:0 0 auto;width:106px;height:26px;',
-      '  background:url("' + BRAND + '") left center/auto 26px no-repeat;',
-      '  filter:drop-shadow(0 0 1px rgba(58,31,51,.7)) drop-shadow(0 0 10px rgba(242,169,206,.75))}',
-      'body[data-ds-dark-theme] .wtg9ga_brandName::after{',
-      '  filter:drop-shadow(0 0 1px rgba(255,255,255,.85)) drop-shadow(0 0 11px rgba(242,169,206,.8))',
-      '    drop-shadow(0 0 18px rgba(143,220,240,.5))}',
+      /* 字标：英文 Aemeath 斜体 + 主题渐变 */
+      '.wtg9ga_brandName::after{content:"Aemeath";order:1;flex:0 0 auto;display:inline-flex;align-items:center;',
+      '  height:30px;font:italic 700 26px/1 "Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;letter-spacing:.035em;',
+      '  background:linear-gradient(140deg,#9fe6ff 0%,#c9a6f0 55%,#f2a9ce 100%);',
+      '  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;',
+      '  filter:drop-shadow(1px 0 0 rgba(143,220,240,.55)) drop-shadow(0 0 8px rgba(242,169,206,.7))}',
       /* ---- information hierarchy: section labels recede, the selected row gets a lit edge ---- */
       '.wtg9ga_panelTitle{opacity:.55 !important;letter-spacing:.06em}',
       '.wtg9ga_panelEntryActive{box-shadow:inset 3px 0 0 rgba(242,169,206,.95),',
@@ -644,6 +686,25 @@ window.__ModuleLoader__.load({
       /* ---- the waveform heart: her energy core, redrawn as a line-and-pulse emblem ---- */
       '.aem-side-mark{position:absolute;left:12px;bottom:26px;font:700 46px/1 "AemeathPixel","SimSun",monospace;',
       '  letter-spacing:.06em;color:rgba(242,169,206,.055);text-shadow:0 0 18px rgba(242,169,206,.05)}',
+      '.aem-side-sign{position:absolute;right:16px;bottom:112px;width:118px;height:58px;display:flex;align-items:flex-end;justify-content:flex-end;',
+      '  font:italic 42px/1 "French Script MT","Palace Script MT","Segoe Script","STXingkai","华文行楷","KaiTi",cursive;',
+      '  color:rgba(58,31,51,.72);transform:rotate(-3.5deg);transform-origin:right bottom;',
+      '  opacity:.92;pointer-events:none;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.85)}',
+      '.aem-side-verse{position:absolute;left:16px;right:18px;bottom:86px;display:block;text-align:right;',
+      '  font:12.5px/1.7 "STXingkai","华文行楷","Xingkai SC","KaiTi","SimSun",serif;color:rgba(58,31,51,.62);letter-spacing:.02em;',
+      '  pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.85)}',
+      '.aem-side-sign{background:linear-gradient(100deg,#7a4a12 0%,#c8922c 18%,#ffe6a0 38%,#f6cf6a 52%,#c8922c 70%,#7a4a12 100%) !important;',
+      '  -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;',
+      '  -webkit-text-fill-color:transparent !important;text-shadow:none !important;',
+      '  filter:drop-shadow(0 1px 1px rgba(90,55,8,.35)) drop-shadow(0 0 6px rgba(255,214,130,.4))}',
+      '.aem-side-verse{background:linear-gradient(90deg,#8fe6ff 0%,#c9a6f0 52%,#f2a9ce 100%) !important;',
+      '  -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;',
+      '  -webkit-text-fill-color:transparent !important;text-shadow:none !important}',
+      '.aem-side-attrib{display:inline;',
+      '  font:12.5px/1.7 "STXingkai","华文行楷","Xingkai SC","KaiTi","SimSun",serif;letter-spacing:.08em;',
+      '  background:linear-gradient(90deg,#8fe6ff 0%,#c9a6f0 52%,#f2a9ce 100%) !important;',
+      '  -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;',
+      '  -webkit-text-fill-color:transparent !important;text-shadow:none !important}',
       '.aem-side-id{position:absolute;left:12px;bottom:8px;display:inline-flex;align-items:center;gap:5px;',
       '  font:8px/1 "AemeathPixel","SimSun",monospace;letter-spacing:.16em;color:rgba(242,169,206,.5)}',
       'body:not([data-ds-dark-theme]) .aem-side-id{color:rgba(58,31,51,.42)}',
@@ -666,12 +727,6 @@ window.__ModuleLoader__.load({
        * Wordmark in sakura: the pixel art is used as a mask, so the glyph itself is a pink
        * gradient rather than a recoloured bitmap — crisp at any size, no filter washout.
        */
-      '.wtg9ga_brandName::after{background:linear-gradient(180deg,#ffe9f4 0%,#f7a8cd 46%,#e8579a 100%);',
-      '  -webkit-mask-image:url("' + BRAND + '");-webkit-mask-repeat:no-repeat;',
-      '  -webkit-mask-position:left center;-webkit-mask-size:auto 26px;',
-      '  mask-image:url("' + BRAND + '");mask-repeat:no-repeat;',
-      '  mask-position:left center;mask-size:auto 26px;',
-      '  filter:drop-shadow(1.4px 0 0 rgba(143,220,240,.7)) drop-shadow(0 0 8px rgba(242,169,206,.85)) !important}',
       /* Workspace rows become frosted glass cards. */
       '.wtg9ga_panelEntry{background:rgba(255,255,255,.46) !important;',
       '  border:1px solid rgba(255,255,255,.68) !important;border-radius:8px !important;',
@@ -720,10 +775,23 @@ window.__ModuleLoader__.load({
       /* New-session button: chamfered corners plus a blinking terminal caret. */
       '.wtg9ga_newSession{position:relative;',
       '  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}',
-      '.wtg9ga_newSession::after{content:"_";position:absolute;right:7px;top:50%;transform:translateY(-52%);',
+      '.wtg9ga_newSession::after{content:none !important;display:none !important;position:absolute;',
       '  pointer-events:none;font:11px/1 "AemeathPixel","SimSun",monospace;color:#ffe3f1;',
       '  text-shadow:0 0 6px rgba(242,169,206,.9);animation:aem-caret 1.1s steps(1,end) infinite}',
       '@keyframes aem-caret{0%,49.9%{opacity:1}50%,100%{opacity:0}}',
+      /* 新会话按钮：和聊天气泡同款的全息渐变边框 + 像素倒角 */
+      '.wtg9ga_newSession{',
+      '  background:',
+      '    linear-gradient(135deg,#c9f2ff 0%,#e8d8ff 46%,#ffd3e6 100%) padding-box,',
+      '    linear-gradient(140deg,#9fe6ff,#c9a6f0 55%,#f2a9ce) border-box !important;',
+      '  border:2px solid transparent !important;border-radius:0 !important;',
+      '  box-shadow:none !important;',
+      '  clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px)) !important;',
+      '  filter:drop-shadow(0 0 6px rgba(143,220,240,.7)) drop-shadow(0 0 12px rgba(242,169,206,.32)) !important}',
+      '.wtg9ga_newSession:hover{filter:drop-shadow(0 0 9px rgba(143,220,240,.95)) !important}',
+      '.wtg9ga_newSession *{color:#3a1f33 !important}',
+      '.wtg9ga_newSessionText{font-weight:700 !important;text-shadow:0 1px 0 rgba(255,255,255,.7)}',
+      '.wtg9ga_newSession::after{color:#8f2f5f !important;text-shadow:0 0 6px rgba(242,169,206,.6) !important}',
       '.wtg9ga_railMark > *{display:none !important}',
       '.wtg9ga_railMark{background:url("' + MARK + '") center/contain no-repeat}',
       /*
@@ -1300,6 +1368,7 @@ window.__ModuleLoader__.load({
     function mountSplash() {
       if (splashShown) return;
       if (typeof document === 'undefined') return;
+      
 
       function build() {
         splashShown = true;
@@ -1312,6 +1381,7 @@ window.__ModuleLoader__.load({
         layer.id = 'aem-splash';
 
         const video = document.createElement('video');
+        video.className = 'aem-splash-media';
         video.setAttribute('src', bootSrcFor());
         /* Electron's default autoplay policy allows sound; a plain browser does not, and there the
            catch below retries muted. */
@@ -1328,95 +1398,82 @@ window.__ModuleLoader__.load({
         video.setAttribute('playsinline', '');
         layer.appendChild(video);
 
-        const hint = document.createElement('div');
-        hint.className = 'aem-splash-hint';
-        hint.textContent = '点击跳过';
-        layer.appendChild(hint);
+        const veil = document.createElement('div');
+        veil.className = 'aem-splash-veil';
+        layer.appendChild(veil);
+
+        const flash = document.createElement('div');
+        flash.className = 'aem-splash-flash';
+        layer.appendChild(flash);
+
+        const bloom = document.createElement('div');
+        bloom.className = 'aem-splash-bloom';
+        layer.appendChild(bloom);
+
+        const petals = document.createElement('div');
+        petals.className = 'aem-splash-petals';
+        for (let index = 0; index < 14; index += 1) {
+          const petal = document.createElement('i');
+          petal.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%');
+          petal.style.setProperty('--w', (6 + Math.random() * 7).toFixed(0) + 'px');
+          petal.style.setProperty('--h', (9 + Math.random() * 10).toFixed(0) + 'px');
+          petal.style.setProperty('--dx', (Math.random() * 160 - 80).toFixed(0) + 'px');
+          petal.style.setProperty('--rot', (Math.random() * 420 - 210).toFixed(0) + 'deg');
+          petal.style.setProperty('--t', (1.6 + Math.random() * 0.9).toFixed(2) + 's');
+          petal.style.setProperty('--d', (Math.random() * 0.35).toFixed(2) + 's');
+          petals.appendChild(petal);
+        }
+        layer.appendChild(petals);
+
+        const copy = document.createElement('div');
+        copy.className = 'aem-splash-copy';
+        const kicker = document.createElement('span');
+        kicker.className = 'k';
+        kicker.textContent = 'AEMEATH';
+        const title = document.createElement('b');
+        ['\u7231', '\u5F25', '\u65AF'].forEach(function (char) {
+          const glyph = document.createElement('span');
+          glyph.textContent = char;
+          title.appendChild(glyph);
+        });
+        const quote = document.createElement('em');
+        quote.textContent = '但愿我会让你感到骄傲，但愿我没有让你失望';
+        copy.appendChild(kicker);
+        copy.appendChild(title);
+        copy.appendChild(quote);
+        layer.appendChild(copy);
+
 
         document.body.appendChild(layer);
 
         let finished = false;
         let guard = 0;
+        let auto = 0;
+
+        /**
+         * Outro: petals drift up, a soft bloom blooms, the still dims and the copy sinks — the app
+         * underneath is already painted, so it simply becomes visible as the film fades.
+         */
         function finish() {
           if (finished) return;
           finished = true;
           clearTimeout(guard);
+          clearTimeout(auto);
           window.removeEventListener('keydown', finish);
+          layer.dataset.outro = 'true';
           layer.style.cursor = 'default';
-          hint.style.display = 'none';
-          pixelDissolve();
-        }
-
-        /**
-         * Pixel dissolve: freeze the current frame into a canvas, hide the video, then clear the
-         * canvas in randomly ordered square cells so the splash breaks up into blocks and the app
-         * shows through underneath.
-         */
-        function pixelDissolve() {
-          const box = layer.getBoundingClientRect();
-          const dpr = Math.min(2, window.devicePixelRatio || 1);
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.max(1, Math.round(box.width * dpr));
-          canvas.height = Math.max(1, Math.round(box.height * dpr));
-          canvas.className = 'aem-splash-fade';
-          const ctx = canvas.getContext('2d');
-          if (!ctx) {
-            layer.classList.add('is-done');
-            setTimeout(function () { layer.remove(); style.remove(); }, 240);
-            return;
-          }
-          const vw = video.videoWidth || 16;
-          const vh = video.videoHeight || 9;
-          const scale = Math.min(canvas.width / vw, canvas.height / vh);
-          const drawW = vw * scale;
-          const drawH = vh * scale;
-          ctx.fillStyle = '#05070f';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          try {
-            ctx.drawImage(video, (canvas.width - drawW) / 2, (canvas.height - drawH) / 2, drawW, drawH);
-          } catch (error) {
-            /* a tainted or not-yet-ready frame: the block grid alone still reads as a dissolve */
-          }
-          video.style.visibility = 'hidden';
-          layer.appendChild(canvas);
-
-          const cell = Math.max(6, Math.round(10 * dpr));
-          const cols = Math.ceil(canvas.width / cell);
-          const rows = Math.ceil(canvas.height / cell);
-          const cells = [];
-          for (let row = 0; row < rows; row += 1) {
-            for (let col = 0; col < cols; col += 1) cells.push([col, row]);
-          }
-          for (let i = cells.length - 1; i > 0; i -= 1) {
-            const j = Math.floor(Math.random() * (i + 1));
-            const swap = cells[i];
-            cells[i] = cells[j];
-            cells[j] = swap;
-          }
-
-          let index = 0;
-          const perTick = Math.max(1, Math.ceil(cells.length / 14));
-          const timer = setInterval(function () {
-            for (let n = 0; n < perTick && index < cells.length; n += 1, index += 1) {
-              ctx.clearRect(cells[index][0] * cell, cells[index][1] * cell, cell, cell);
-            }
-            if (index >= cells.length) {
-              clearInterval(timer);
-              layer.classList.add('is-done');
-              setTimeout(function () {
-                layer.remove();
-                style.remove();
-              }, 220);
-            }
-          }, 55);
+          setTimeout(function () { layer.classList.add('is-done'); }, 1150);
+          setTimeout(function () { layer.remove(); style.remove(); }, 2050);
         }
 
         video.addEventListener('ended', finish);
-        video.addEventListener('error', finish);
+        video.addEventListener('error', function () { video.style.visibility = 'hidden'; });
         layer.addEventListener('pointerdown', finish);
         window.addEventListener('keydown', finish);
-        /* Hard cap: a clip that never fires `ended` cannot hold the app hostage. */
+        /* Hard cap: a clip that never fires \`ended\` cannot hold the app hostage. */
         guard = setTimeout(finish, 90000);
+        /* The film is a short title sequence: cut it while the copy is still readable. */
+        auto = setTimeout(finish, 6400);
 
         try {
           const playing = video.play();
@@ -1455,7 +1512,7 @@ window.__ModuleLoader__.load({
 
     /* Surface tokens carry alpha so the video backdrop shows through; the settings page scales it. */
     const SURFACE_TOKENS = {
-      '--dsw-alias-bg-base': { light: [241, 244, 250, 0.72], dark: [6, 10, 18, 0.52] },
+      '--dsw-alias-bg-base': { light: [255, 250, 252, 0], dark: [255, 250, 252, 0] },
       /* Raised surfaces (cards, dialogs, menus) stay close to opaque so text on them reads. */
       '--dsw-alias-bg-layer-1': { light: [255, 255, 255, 0.96], dark: [12, 20, 33, 0.94] },
       '--dsw-alias-bg-layer-2': { light: [236, 241, 251, 0.93], dark: [18, 29, 47, 0.9] },
@@ -2638,14 +2695,34 @@ window.__ModuleLoader__.load({
          * (or a hot-reloaded bundle) can leave stale children behind, and a foreign node survives
          * React re-renders, so "already exists" is not "already correct".
          */
-        const HEART = '<span class="aem-side-mark">9072</span>';
+      const HEART = '<span class="aem-side-verse">但愿我会让你感到骄傲，<br>但愿我没有让你失望<br><span class="aem-side-attrib">—— 爱弥斯</span></span>';
 
         /* Sweep up any emblem node left behind by an earlier build — the feature is gone. */
         const stale = root.querySelectorAll('.aem-heart');
         for (let i = 0; i < stale.length; i += 1) stale[i].remove();
 
-        const clean = deco.querySelector('.aem-side-mark') && deco.children.length === 1;
+        const clean = deco.querySelector('.aem-side-verse') && deco.querySelector('.aem-side-attrib') && deco.querySelector('.aem-wall-btn') && deco.children.length === 2;
         if (!clean) deco.innerHTML = HEART;
+        let wall = deco.querySelector('.aem-wall-btn');
+        if (!wall) {
+          wall = document.createElement('button');
+          wall.type = 'button';
+          wall.className = 'aem-wall-btn';
+          wall.textContent = '\u25C8';
+          wall.setAttribute('aria-label', '切换壁纸');
+          wall.addEventListener('click', function () {
+            const current = Math.max(1, Math.min(SCENE_COUNT, Number(lookState.scene) || 1));
+            const next = current >= SCENE_COUNT ? 1 : current + 1;
+            const nextLook = Object.assign({}, lookState, { scene: next });
+            lookState = nextLook;
+            saveLook(nextLook);
+            applyLook(nextLook);
+            wall.title = '切换壁纸（当前：' + (SCENE_LABELS[next - 1] || '') + '）';
+          });
+          deco.appendChild(wall);
+        }
+        const wallScene = Math.max(1, Math.min(SCENE_COUNT, Number(lookState.scene) || 1));
+        wall.title = '切换壁纸（当前：' + (SCENE_LABELS[wallScene - 1] || '') + '）';
       };
 
       ensure();
@@ -3245,7 +3322,7 @@ window.__ModuleLoader__.load({
                 h('i', { className: 'aem-led is-' + presence }),
                 '爱弥斯 \u2014 ' + PRESENCE_TEXT[presence],
               ),
-              h('div', { className: 'aem-id' }, '你看到的我，是哪一种颜色呢？开朗或慢热？~'),
+              h('div', { className: 'aem-id' }, '怎样的我，才能令你骄傲呢？'),
               h(
                 'div',
                 { className: 'aem-stats' },
@@ -3993,7 +4070,7 @@ window.__ModuleLoader__.load({
           ctx.effect(function () {
             return startEffortSlider();
           });
-          if (lookState.splash !== false) mountSplash();
+          if (lookState.splash !== false && !window.__DSH_AEMEATH_EARLY__) mountSplash();
           ctx.slots.inject('settings.section', function () {
             try {
               return ctx.slots.register(
