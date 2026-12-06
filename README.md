@@ -4,6 +4,8 @@
 
 An unofficial, non-commercial fan theme for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — pixel window frame, holographic portrait card, 4K splash, five looping video backdrops and a starlight pink/cyan skin. Forked from [EITAOT/dsh-yeermu-theme](https://github.com/EITAOT/dsh-yeermu-theme).
 
+[![Listed on ValtersIT IT Projects](https://www.valtersit.com/it-projects/badge.svg)](https://www.valtersit.com/it-projects/)
+
 ## 装之前
 
 - DSH `>= 0.2.2-rc.1`（`engines.dsh` 已声明）
