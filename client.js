@@ -121,6 +121,10 @@ window.__ModuleLoader__.load({
       '#aem-splash[data-outro="true"] .aem-splash-petals i{animation:aem-splash-petal var(--t) cubic-bezier(.3,.6,.4,1) both;animation-delay:var(--d)}',
       '@keyframes aem-splash-petal{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}10%{opacity:.9}100%{opacity:0;transform:translate3d(var(--dx),-118vh,0) rotate(var(--rot))}}',
       '#aem-splash .aem-splash-copy b span:nth-child(3){animation-delay:1.40s}',
+      /* header controls: blend the preset chip into the wallpaper instead of a white pill */
+      'html body .an3WzG_headerActions button,html body .an3WzG_headerActions [role="button"],html body .an3WzG_headerUtilities button{background:transparent !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;pointer-events:auto !important;cursor:pointer !important}',
+      'html body .aem-dial{background:linear-gradient(135deg,#ffd9ec 0%,#e3d0ff 52%,#c8f3ff 100%) !important;border:1px solid rgba(255,255,255,.8) !important;border-radius:6px !important;box-shadow:0 0 12px -4px rgba(234,161,184,.8),inset 0 1px 0 rgba(255,255,255,.8) !important;color:#3a1f33 !important;text-shadow:0 1px 0 rgba(255,255,255,.6) !important;margin:2px 0 0 !important}',
+      'html body .aem-dial:hover{background:linear-gradient(135deg,#ffe4f1 0%,#ecdcff 52%,#d4f6ff 100%) !important}',
     ].join('\n');
     let splashShown = false;
     const BACKDROP_CSS = [
@@ -745,6 +749,17 @@ window.__ModuleLoader__.load({
       '  box-shadow:0 2px 8px -4px rgba(217,79,150,.8),inset 0 1px 0 rgba(255,255,255,.9)}',
       /* Kill switch: nothing heart-shaped may render, whatever an older build left in the page. */
       '.aem-heart,.aem-heart *,.aem-side-deco img{display:none !important}',
+      '.wtg9ga_root{isolation:isolate}',
+      '.wtg9ga_root > :last-child, [data-slot="sidebar"] > :last-child{',
+      '  border-top:0 !important;box-shadow:none !important}',
+      '.wtg9ga_root > :last-child *, [data-slot="sidebar"] > :last-child *{',
+      '  border-top-color:transparent !important}',
+      /* DSH 自带的列表底部渐隐用 host 的 sidebar-fill（浅色）铺出来，在粉色侧栏上就是那条白带 */
+      '.wtg9ga_scrollFade{display:none !important}',
+      '.aem-side-figure{display:block !important;position:absolute;left:42%;bottom:30px;z-index:-1;',
+      '  transform:translateX(-50%);width:min(88%,232px);height:auto;opacity:.96;border:0;background:none;',
+      '  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);',
+      '  mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);pointer-events:none}',
       /* ---- sidebar: bright hologram sheet (sky blue → sakura), no dark grid ---- */
       '.wtg9ga_root{background:',
       /* neon divider on the boundary with the main view */
@@ -2266,6 +2281,14 @@ window.__ModuleLoader__.load({
       '  box-shadow:0 0 0 1px #1d5c1a}',
       '.aem-pan-body{padding:7px 8px 8px;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}',
       '.aem-cal-head{display:flex;align-items:flex-end;gap:7px}',
+      '.aem-clock{font:700 38px/1 "JetBrains Mono","Cascadia Code",Consolas,monospace;text-align:center;letter-spacing:.08em;margin:8px 0 3px;',
+      '  background:linear-gradient(135deg,#EAA1B8 0%,#c9a6f0 46%,#65E4E8 100%);-webkit-background-clip:text;background-clip:text;',
+      '  color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 9px rgba(234,161,184,.45))}',
+      '.aem-clock-date{font-size:10.5px;color:rgba(58,31,51,.55);text-align:center;letter-spacing:.07em}',
+      '.aem-daybar{position:relative;height:5px;margin:9px 12px 0;border-radius:999px;background:rgba(58,31,51,.1);overflow:hidden}',
+      '.aem-daybar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#65E4E8,#c9a6f0 55%,#EAA1B8);box-shadow:0 0 8px rgba(101,228,232,.75)}',
+      '.aem-pan:not(.is-mon) .aem-wx{justify-content:center;gap:8px}',
+      '.aem-pan:not(.is-mon) .aem-wx-temp{font:700 23px/1 "JetBrains Mono",Consolas,monospace !important}',
       '.aem-cal-day{font:700 30px/.85 "SimSun",serif;color:#0b3f8f;letter-spacing:-.02em}',
       '.aem-cal-meta{display:flex;flex-direction:column;gap:1px;padding-bottom:2px}',
       '.aem-cal-meta b{font-size:11px;font-weight:700;color:#23231d}',
@@ -2601,6 +2624,31 @@ window.__ModuleLoader__.load({
       '  font:700 11px/1.2 "Source Han Serif SC","思源宋体","Microsoft YaHei",serif;letter-spacing:.04em;',
       '  color:#3a1f33;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.75);',
       '  box-shadow:0 0 8px -2px rgba(143,220,240,.75)}',
+      '  border:1px solid rgba(255,255,255,.9) !important;border-radius:16px !important;overflow:hidden !important;',
+      '  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(253,245,252,.94)) !important;',
+      '  box-shadow:0 16px 40px -30px rgba(58,31,51,.45) !important}',
+      '  background:linear-gradient(90deg,#f6b6d4 0%,#c9a6f0 52%,#8fdcf0 100%) !important;border-bottom:1px solid rgba(255,255,255,.6) !important;z-index:0 !important;pointer-events:none !important}',
+      '  background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;height:100% !important;width:auto !important;min-width:0 !important;padding:0 !important}',
+      '  background:transparent !important;border:0 !important;box-shadow:none !important;font-size:0 !important;box-sizing:border-box !important;flex:0 0 auto !important}',
+      '  grid-template-columns:auto minmax(0,1fr) !important;column-gap:14px !important;align-items:center !important;padding:8px 14px !important}',
+      '  display:flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;',
+      '  font:8px/1 "AemeathPixel","JetBrains Mono",Consolas,monospace !important;letter-spacing:.16em !important;',
+      '  color:rgba(58,31,51,.4) !important;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,246,251,.9)) !important;',
+      '  pointer-events:none !important;z-index:2 !important;white-space:nowrap !important}',
+      /* header: no plate, no frosted glass — the wallpaper stays visible */
+      'html body #aem-frame .aem-status{display:none !important}',
+      'html body #aem-frame .aem-frame-top{background:transparent !important;border-bottom:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}',
+      'html body .an3WzG_header{background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border-bottom:0 !important;box-shadow:none !important}',
+      /* right card: the nine lines, sized like the old monitor card */
+      'html body .aem-pan.aem-quote-pan{align-self:stretch !important;display:flex !important;flex-direction:column !important}',
+      'html body .aem-quote-pan .aem-pan-body{flex:1 1 auto !important;display:flex !important;flex-direction:column !important;justify-content:center !important;align-items:center !important;gap:10px !important;padding:14px 12px 12px !important}',
+      'html body .aem-quote{display:flex;align-items:center;justify-content:center;text-align:center;animation:aem-quote-in .5s ease both}',
+      'html body .aem-quote p{margin:0;font:16px/1.85 "STXingkai","华文行楷","SimSun",serif;color:rgba(58,31,51,.86);letter-spacing:.03em}',
+      'html body .aem-quote-by{font:11px/1 "STXingkai","华文行楷",serif;color:rgba(58,31,51,.45);letter-spacing:.12em}',
+      'html body .aem-quote-dots{display:flex;gap:5px;justify-content:center}',
+      'html body .aem-quote-dots i{width:4px;height:4px;border-radius:50%;background:rgba(58,31,51,.18)}',
+      'html body .aem-quote-dots i.on{background:#EAA1B8;box-shadow:0 0 6px rgba(234,161,184,.85)}',
+      '@keyframes aem-quote-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}',
     ].join('\n');
 
 
@@ -2678,6 +2726,27 @@ window.__ModuleLoader__.load({
     }
 
     /* Sidebar floor: the system id line and the oversized 9072 watermark. */
+    /* Bottom dock status: an in-world line with a live clock, self-healing like the side deco. */
+
+    /* Header cleanup: hide the rotating plate and drop the frosted band, self-healing. */
+    function mountHeaderClean() {
+      if (typeof document === 'undefined') return;
+      const ensure = function () {
+        const plate = document.querySelector('#aem-frame .aem-status');
+        if (plate) plate.style.setProperty('display', 'none', 'important');
+        const band = document.querySelector('#aem-frame .aem-frame-top');
+        if (band) {
+          band.style.setProperty('background', 'transparent', 'important');
+          band.style.setProperty('border-bottom', '0', 'important');
+          band.style.setProperty('box-shadow', 'none', 'important');
+          band.style.setProperty('backdrop-filter', 'none', 'important');
+        }
+      };
+      ensure();
+      if (mountHeaderClean.timer) clearInterval(mountHeaderClean.timer);
+      mountHeaderClean.timer = setInterval(ensure, 1500);
+    }
+
     function mountSideDeco() {
       if (typeof document === 'undefined') return;
 
@@ -2697,11 +2766,21 @@ window.__ModuleLoader__.load({
          */
       const HEART = '<span class="aem-side-verse">但愿我会让你感到骄傲，<br>但愿我没有让你失望<br><span class="aem-side-attrib">—— 爱弥斯</span></span>';
 
+        let fig = root.querySelector('img.aem-side-figure');
+        if (!fig) {
+          fig = document.createElement('img');
+          fig.className = 'aem-side-figure';
+          fig.src = '/aemeath-theme/side-figure.png?v=2';
+          fig.alt = '';
+          fig.setAttribute('aria-hidden', 'true');
+          root.insertBefore(fig, root.firstChild);
+        }
+
         /* Sweep up any emblem node left behind by an earlier build — the feature is gone. */
         const stale = root.querySelectorAll('.aem-heart');
         for (let i = 0; i < stale.length; i += 1) stale[i].remove();
 
-        const clean = deco.querySelector('.aem-side-verse') && deco.querySelector('.aem-side-attrib') && deco.querySelector('.aem-wall-btn') && deco.children.length === 2;
+        const clean = deco.querySelector('.aem-side-verse') && deco.querySelector('.aem-wall-btn') && deco.children.length === 2;
         if (!clean) deco.innerHTML = HEART;
         let wall = deco.querySelector('.aem-wall-btn');
         if (!wall) {
@@ -2903,6 +2982,8 @@ window.__ModuleLoader__.load({
         [tileHeight, now.getFullYear(), now.getMonth()],
       );
 
+      const dayRatio = Math.round(((now.getHours() * 60 + now.getMinutes()) / 1440) * 1000) / 10;
+
       return h(
         'div',
         { className: 'aem-pan' },
@@ -2910,40 +2991,25 @@ window.__ModuleLoader__.load({
           'div',
           { className: 'aem-pan-bar' },
           h('i', { className: 'aem-pan-dot' }),
-          '日历 · 天气',
+          '时间 · 天气',
         ),
         h(
           'div',
           { className: 'aem-pan-body' },
           h(
             'div',
-            { className: 'aem-cal-head' },
-            h('b', { className: 'aem-cal-day' }, String(now.getDate()).padStart(2, '0')),
-            h(
-              'span',
-              { className: 'aem-cal-meta' },
-              h('b', null, now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月'),
-              h('i', null, WEEK_NAMES[now.getDay()]),
-            ),
+            { className: 'aem-clock' },
+            String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
           ),
           h(
             'div',
-            { className: 'aem-cal-scroll', ref: scrollRef },
-            h(
-              'div',
-              { className: 'aem-cal-grid' },
-              WEEK_COLS.map(function (label) {
-                return h('b', { key: label }, label);
-              }),
-              monthCells(now).map(function (cell) {
-                const className = [cell.out ? 'out' : '', cell.now ? 'now' : ''].join(' ').trim();
-                return h(
-                  'i',
-                  { key: cell.key, className: className || undefined },
-                  String(cell.day),
-                );
-              }),
-            ),
+            { className: 'aem-clock-date' },
+            now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + WEEK_NAMES[now.getDay()] + ' · ' + String(now.getDate()).padStart(2, '0'),
+          ),
+          h(
+            'div',
+            { className: 'aem-daybar' },
+            h('i', { style: { width: dayRatio + '%' } }),
           ),
           h(
             'div',
@@ -2967,96 +3033,44 @@ window.__ModuleLoader__.load({
       return (Number(megabytes) / 1024).toFixed(1);
     }
 
+    /* Right dock card: the nine rotating Aemeath lines, sized like the old monitor card. */
     function SideMonitor() {
-      const dataState = React.useState(null);
-      const data = dataState[0];
-      const setData = dataState[1];
+      const quoteState = React.useState(0);
+      const index = quoteState[0];
+      const setIndex = quoteState[1];
 
-      /* The host resamples every 2s and every 5s for the GPU; polling at the faster pace is enough. */
       React.useEffect(function () {
-        let alive = true;
-        let timer = 0;
-        function pull() {
-          fetch('/aemeath-theme/metrics', { cache: 'no-store' })
-            .then(function (response) {
-              return response.ok ? response.json() : null;
-            })
-            .then(function (json) {
-              if (alive && json) setData(json);
-            })
-            .catch(function () {
-              /* keep the last reading; the next tick retries anyway */
-            })
-            .then(function () {
-              if (alive) timer = window.setTimeout(pull, 5000);
-            });
-        }
-        pull();
-        return function () {
-          alive = false;
-          window.clearTimeout(timer);
-        };
+        const timer = setInterval(function () {
+          setIndex(function (value) { return (value + 1) % AEMEATH_IDLE_LINES.length; });
+        }, 8000);
+        return function () { clearInterval(timer); };
       }, []);
 
-      const cpu = data && typeof data.cpu === 'number' ? data.cpu : null;
-      const mem = data && data.mem ? data.mem : null;
-      const gpu = data && data.gpu ? data.gpu : null;
-      const memPercent = mem && typeof mem.percent === 'number' ? mem.percent : null;
-      const gpuPercent = gpu && typeof gpu.percent === 'number' ? gpu.percent : null;
-      const rows = [
-        { key: 'cpu', label: 'CPU', percent: cpu },
-        { key: 'mem', label: '内存', percent: memPercent },
-        { key: 'gpu', label: 'GPU', percent: gpuPercent },
-      ];
-
       return h(
-        'div',
-        { className: 'aem-pan is-mon' },
+        'div', 
+        { className: 'aem-pan is-mon aem-quote-pan' },
         h(
-          'div',
+          'div', 
           { className: 'aem-pan-bar' },
           h('i', { className: 'aem-pan-dot' }),
-          '系统监控',
-          h('span', { className: 'aem-pan-tag' }, '5s'),
+          '爱弥斯 · 星语',
         ),
         h(
-          'div',
+          'div', 
           { className: 'aem-pan-body' },
+          h('div', { className: 'aem-quote', key: index }, h('p', null, AEMEATH_IDLE_LINES[index])),
+          h('div', { className: 'aem-quote-by' }, '—— 爱弥斯'),
           h(
-            'div',
-            { className: 'aem-mon' },
-            rows.map(function (row) {
-              const value =
-                row.percent === null || row.percent === undefined
-                  ? null
-                  : Math.max(0, Math.min(100, Math.round(row.percent)));
-              const tone = value === null ? '' : value >= 85 ? ' hot' : value >= 60 ? ' warn' : '';
-              return h(
-                'div',
-                { key: row.key, className: 'aem-mon-row' },
-                h('span', { className: 'aem-mon-lbl' }, row.label),
-                h(
-                  'div',
-                  { className: 'aem-mon-bar' },
-                  h('i', { className: 'aem-mon-fill' + tone, style: { width: (value || 0) + '%' } }),
-                ),
-                h('span', { className: 'aem-mon-val' }, value === null ? '--' : value + '%'),
-              );
+            'div', 
+            { className: 'aem-quote-dots' },
+            AEMEATH_IDLE_LINES.map(function (line, i) {
+              return h('i', { key: i, className: i === index ? 'on' : '' });
             }),
-          ),
-          h(
-            'div',
-            { className: 'aem-mon-foot' },
-            h('span', null, '内存 ' + (mem ? gib(mem.usedMb) + '/' + gib(mem.totalMb) + 'G' : '--')),
-            h(
-              'span',
-              null,
-              '显存 ' + (gpu && typeof gpu.usedMb === 'number' ? Math.round(gpu.usedMb) + 'M' : '--'),
-            ),
           ),
         ),
       );
     }
+
 
     function DockCard(props) {
       const useProjection = props.useProjection;
@@ -3324,20 +3338,6 @@ window.__ModuleLoader__.load({
               ),
               h('div', { className: 'aem-id' }, '怎样的我，才能令你骄傲呢？'),
               h(
-                'div',
-                { className: 'aem-stats' },
-                h('b', null, speed === null ? '--' : speed),
-                ' tok/s',
-                h('span', { className: 'aem-sep' }, '\u00b7'),
-                '缓存命中 ',
-                h('b', null, hit === null ? '--' : hit + '%'),
-              ),
-              /*
-               * The dial key. The lore's empty number lives on the button instead of in the
-               * composer: typing a code into a Lexical editor cannot be removed reliably from
-               * outside, so the shortcut is a click — explicit, visible, and impossible to misfire.
-               */
-              h(
                 'button',
                 {
                   type: 'button',
@@ -3354,6 +3354,20 @@ window.__ModuleLoader__.load({
                 },
                 personaOn ? (dialVerb() + ' ' + dialNo() + '（已接通）· 点此挂断') : (dialVerb() + ' ' + dialNo()),
               ),
+              h(
+                'div',
+                { className: 'aem-stats' },
+                h('b', null, speed === null ? '--' : speed),
+                ' tok/s',
+                h('span', { className: 'aem-sep' }, '\u00b7'),
+                '缓存命中 ',
+                h('b', null, hit === null ? '--' : hit + '%'),
+              ),
+              /*
+               * The dial key. The lore's empty number lives on the button instead of in the
+               * composer: typing a code into a Lexical editor cannot be removed reliably from
+               * outside, so the shortcut is a click — explicit, visible, and impossible to misfire.
+               */
               h(
                 'div',
                 { className: 'aem-ctx' },
@@ -4062,6 +4076,7 @@ window.__ModuleLoader__.load({
             const dispose = mountBackdrop();
             setTimeout(mountBalanceChip, 1500);
             setTimeout(mountSideDeco, 1200);
+            setTimeout(mountHeaderClean, 900);
             return dispose;
           });
           ctx.effect(function () {

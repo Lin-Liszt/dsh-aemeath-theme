@@ -281,6 +281,7 @@ function serveVideo(req, res, file = VIDEO_FILE) {
     'Content-Length': range.end - range.start + 1,
     'Content-Range': 'bytes ' + range.start + '-' + range.end + '/' + size,
   });
+
   if (String(req.method ?? 'GET').toUpperCase() === 'HEAD') {
     res.end();
     return;
@@ -1052,6 +1053,24 @@ export function apply(ctx) {
               res.end(JSON.stringify({ ok: false, error: String(error) }));
             }
           });
+        },
+
+      });
+
+      /* Sidebar figure: the portrait drawn in the sidebar, served from the package assets. */
+      const disposeSideFigure = register({
+        kind: 'exact',
+        path: '/aemeath-theme/side-figure.png',
+        handler: (req, res) => {
+          try {
+            const data = fs.readFileSync(path.join(PACKAGE_ROOT, 'assets', 'side-figure.png'));
+            res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': data.length, 'Cache-Control': 'no-cache' });
+            if (String(req.method ?? 'GET').toUpperCase() === 'HEAD') { res.end(); return; }
+            res.end(data);
+          } catch {
+            res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+            res.end('side-figure.png is missing from the package assets');
+          }
         },
       });
       /* Early boot: cover the shell's startup page with the wallpaper + progress bar. Guarded:
