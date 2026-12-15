@@ -285,7 +285,7 @@ window.__ModuleLoader__.load({
      */
     const FRAME_CSS = [
       '#aem-frame{position:fixed;inset:0;z-index:2147483000;pointer-events:none;',
-      '  box-shadow:none !important}',
+      '  box-shadow:0 0 6px rgba(101,228,232,.75) !important}',
       /* Thicker title-bar band across the top edge, embossed like the reference chrome. */
       '#aem-frame .aem-frame-top{position:absolute;left:0;right:0;top:0;height:40px;',
       '  background:rgba(255,255,255,.10) !important;',
@@ -756,10 +756,10 @@ window.__ModuleLoader__.load({
       '  border-top-color:transparent !important}',
       /* DSH 自带的列表底部渐隐用 host 的 sidebar-fill（浅色）铺出来，在粉色侧栏上就是那条白带 */
       '.wtg9ga_scrollFade{display:none !important}',
-      '.aem-side-figure{display:block !important;position:absolute;left:42%;bottom:30px;z-index:-1;',
-      '  transform:translateX(-50%);width:min(88%,232px);height:auto;opacity:.96;border:0;background:none;',
-      '  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);',
-      '  mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 80%,transparent 100%);pointer-events:none}',
+      '.aem-side-figure{display:block !important;position:absolute;left:0 !important;bottom:0 !important;z-index:-1;',
+      '  transform:none !important;width:100% !important;height:auto;opacity:.96;border:0;background:none;',
+      '  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 82%,transparent 100%);',
+      '  mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 82%,transparent 100%);pointer-events:none}',
       /* ---- sidebar: bright hologram sheet (sky blue → sakura), no dark grid ---- */
       '.wtg9ga_root{background:',
       /* neon divider on the boundary with the main view */
@@ -2624,17 +2624,6 @@ window.__ModuleLoader__.load({
       '  font:700 11px/1.2 "Source Han Serif SC","思源宋体","Microsoft YaHei",serif;letter-spacing:.04em;',
       '  color:#3a1f33;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.75);',
       '  box-shadow:0 0 8px -2px rgba(143,220,240,.75)}',
-      '  border:1px solid rgba(255,255,255,.9) !important;border-radius:16px !important;overflow:hidden !important;',
-      '  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(253,245,252,.94)) !important;',
-      '  box-shadow:0 16px 40px -30px rgba(58,31,51,.45) !important}',
-      '  background:linear-gradient(90deg,#f6b6d4 0%,#c9a6f0 52%,#8fdcf0 100%) !important;border-bottom:1px solid rgba(255,255,255,.6) !important;z-index:0 !important;pointer-events:none !important}',
-      '  background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;height:100% !important;width:auto !important;min-width:0 !important;padding:0 !important}',
-      '  background:transparent !important;border:0 !important;box-shadow:none !important;font-size:0 !important;box-sizing:border-box !important;flex:0 0 auto !important}',
-      '  grid-template-columns:auto minmax(0,1fr) !important;column-gap:14px !important;align-items:center !important;padding:8px 14px !important}',
-      '  display:flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;',
-      '  font:8px/1 "AemeathPixel","JetBrains Mono",Consolas,monospace !important;letter-spacing:.16em !important;',
-      '  color:rgba(58,31,51,.4) !important;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,246,251,.9)) !important;',
-      '  pointer-events:none !important;z-index:2 !important;white-space:nowrap !important}',
       /* header: no plate, no frosted glass — the wallpaper stays visible */
       'html body #aem-frame .aem-status{display:none !important}',
       'html body #aem-frame .aem-frame-top{background:transparent !important;border-bottom:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}',
@@ -2649,6 +2638,82 @@ window.__ModuleLoader__.load({
       'html body .aem-quote-dots i{width:4px;height:4px;border-radius:50%;background:rgba(58,31,51,.18)}',
       'html body .aem-quote-dots i.on{background:#EAA1B8;box-shadow:0 0 6px rgba(234,161,184,.85)}',
       '@keyframes aem-quote-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}',
+      /* glass cards; title bars keep the original pastel style */
+      'html body .aem-pan,html body .aem-win{border-radius:10px !important;border:1px solid rgba(255,255,255,.65) !important;',
+      '  background:rgba(255,255,255,.07) !important;',
+      '  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;',
+      '  box-shadow:0 8px 24px -14px rgba(10,20,40,.55),inset 0 1px 0 rgba(255,255,255,.7) !important;overflow:hidden !important}',
+      'html body .aem-dial{',
+      '  background:linear-gradient(135deg,rgba(255,214,236,.92),rgba(214,196,255,.9) 52%,rgba(190,240,255,.9)) !important;border:1px solid rgba(255,255,255,.85) !important;',
+      '  border-radius:6px !important;color:#3a1f33 !important;font-family:"Microsoft YaHei",sans-serif !important;',
+      '  box-shadow:0 0 12px -4px rgba(234,161,184,.75) !important;text-shadow:0 1px 0 rgba(255,255,255,.65) !important;letter-spacing:.04em !important}',
+      'html body .aem-dial:hover{background:linear-gradient(135deg,rgba(255,228,244,.95),rgba(226,212,255,.94) 52%,rgba(204,245,255,.94)) !important}',
+      'html body .aem-clock{font-weight:800 !important;letter-spacing:.12em !important;',
+      '  background:linear-gradient(120deg,#ff8fb8 0%,#b58cff 45%,#63e6f0 100%) !important;',
+      '  -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;',
+      '  -webkit-text-fill-color:transparent !important;filter:drop-shadow(0 2px 10px rgba(60,120,200,.35)) !important}',
+      'html body .aem-daybar{background:rgba(20,32,58,.14) !important;border:1px solid rgba(30,48,80,.25) !important}',
+      'html body .aem-mon-lbl{color:#2a3a56 !important;font-weight:700 !important}',
+      'html body .aem-mon-val{color:#0e6f8f !important}',
+      /* context bar: one continuous sakura-pink pill, no chunky gaps */
+      'html body .aem-track{gap:0 !important;height:8px !important;background:rgba(255,255,255,.18) !important;',
+      '  border:1px solid rgba(255,255,255,.55) !important;border-radius:999px !important;overflow:hidden !important;',
+      '  box-shadow:inset 0 1px 3px rgba(20,32,58,.28) !important}',
+      'html body .aem-track i{flex:1 1 0 !important;margin:0 !important;border:0 !important;border-radius:0 !important;',
+      '  background:transparent !important;box-shadow:none !important}',
+      'html body .aem-track i.on{background:linear-gradient(90deg,#65E4E8 0%,#c9a6f0 55%,#EAA1B8 100%) !important;',
+      '  box-shadow:0 0 6px rgba(101,228,232,.75) !important}',
+      'html body .aem-glass-btn{left:46px !important}',
+      /* white-card mode: toggle via the sidebar button (persisted) */
+      'html body[data-aem-glass="white"] .aem-pan,html body[data-aem-glass="white"] .aem-win{',
+      '  background:linear-gradient(165deg,rgba(253,240,246,.98),rgba(240,246,255,.97) 55%,rgba(245,240,255,.98)) padding-box,',
+      '    linear-gradient(140deg,#f2a9ce,#c9a6f0 45%,#8fdcf0) border-box !important;',
+      '  border:2px solid transparent !important;border-radius:12px !important;backdrop-filter:none !important;',
+      '  -webkit-backdrop-filter:none !important}',
+      /* transparent mode: title bars become translucent pastel too (white mode keeps the solid gradient) */
+      'html body:not([data-aem-glass="white"]) .aem-pan-bar,html body:not([data-aem-glass="white"]) .aem-bar{',
+      '  background:linear-gradient(90deg,rgba(246,182,212,.42),rgba(201,166,240,.34) 52%,rgba(143,220,240,.38)) !important;',
+      '  border-bottom:1px solid rgba(255,255,255,.5) !important;box-shadow:none !important}',
+      'html body .aem-track{display:block !important;flex:1 1 auto !important;height:5px !important;margin:0 4px !important;',
+      '  background:rgba(58,31,51,.1) !important;border:0 !important;border-radius:999px !important;',
+      '  box-shadow:none !important;overflow:hidden !important;min-width:0 !important}',
+      'html body .aem-track i{display:block !important;height:100% !important;margin:0 !important;border:0 !important;',
+      '  border-radius:999px !important;background:linear-gradient(90deg,#65E4E8 0%,#c9a6f0 55%,#EAA1B8 100%) !important;',
+      '  box-shadow:0 0 8px rgba(101,228,232,.75) !important}',
+      /* status marks: four-point spark like the new-session icon */
+      'html body .aem-pan-dot{width:14px !important;height:14px !important;flex:0 0 14px !important;border-radius:0 !important;border:0 !important;',
+      '  background:linear-gradient(135deg,#65E4E8 0%,#c9a6f0 55%,#EAA1B8 100%) !important;',
+      '  box-shadow:0 0 8px rgba(234,161,184,.7) !important;',
+      '  clip-path:polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%) !important;}',
+      'html body .aem-led{width:16px !important;height:16px !important;flex:0 0 16px !important;border-radius:0 !important;border:0 !important;',
+      '  background:linear-gradient(135deg,#ffd3e6 0%,#EAA1B8 55%,#e884b4 100%) !important;',
+      '  box-shadow:0 0 8px rgba(234,161,184,.8) !important;',
+      '  clip-path:polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%) !important;}',
+      'html body .aem-led.is-busy{background:linear-gradient(135deg,#cdefff 0%,#65b8ff 55%,#4c7dff 100%) !important;',
+      '  box-shadow:0 0 8px rgba(101,184,255,.85) !important}',
+      'html body .aem-led.is-offline{background:linear-gradient(135deg,#e6e6ea,#9a9aa8) !important;',
+      '  box-shadow:0 0 6px rgba(140,140,160,.6) !important}',
+      /* center avatar: circular */
+      'html body .aem-well{width:106px !important;height:106px !important;flex:0 0 106px !important;border-radius:50% !important;',
+      '  clip-path:circle(50% at 50% 50%) !important;',
+      '  border:2px solid rgba(255,255,255,.9) !important;overflow:hidden !important;',
+      '  box-shadow:0 6px 16px -8px rgba(20,30,60,.55) !important}',
+      'html body .aem-well .aem-shot,html body .aem-well img{width:100% !important;height:100% !important;object-fit:cover !important}',
+      /* status name: rounded cute font */
+      'html body .aem-name{font-family:"YouYuan","\u5e7c\u5706","Yuanti SC","ZCOOL KuaiLe","Microsoft YaHei",sans-serif !important;',
+      '  letter-spacing:.06em !important;background-image:linear-gradient(95deg,#ff8fb8 0%,#f2a9ce 45%,#c9a6f0 75%,#8fdcf0 100%) !important;',
+      '  -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;',
+      '  -webkit-text-fill-color:transparent !important;text-shadow:none !important;',
+      '  filter:drop-shadow(0 1px 1px rgba(255,255,255,.65)) drop-shadow(0 0 6px rgba(242,169,206,.55))}',
+      /* transparent mode: no white rim on the circular avatar */
+      'html body:not([data-aem-glass="white"]) .aem-well{border:0 !important;',
+      '  box-shadow:0 6px 16px -8px rgba(20,30,60,.55) !important}',
+      /* slogan under the avatar: absolute so it never changes card height */
+      'html body .aem-body{position:relative !important}',
+      'html body .aem-slogan{position:absolute !important;left:14px !important;bottom:0 !important;width:106px !important;',
+      '  margin:0 !important;padding:0 !important;text-align:center !important;font:400 10px/1.5 "Microsoft YaHei","PingFang SC",sans-serif !important;',
+      '  letter-spacing:.02em !important;color:rgba(58,31,51,.58) !important;background:none !important;border:0 !important;',
+      '  border-radius:0 !important;box-shadow:none !important;text-shadow:none !important;white-space:nowrap !important;z-index:3 !important}',
     ].join('\n');
 
 
@@ -2678,13 +2743,15 @@ window.__ModuleLoader__.load({
          * The slogan rides along right of the balance readout. Checked on every tick rather than
          * only when the chip is created: a chip left over from an older mount must still get one.
          */
-        const host = bar || chip.parentElement;
-        if (host && !host.querySelector('.aem-slogan')) {
-          const slogan = document.createElement('span');
+        /* Slogan sits under the avatar (absolute, so the card height never changes). */
+        let slogan = document.querySelector('.aem-slogan');
+        if (!slogan) {
+          slogan = document.createElement('span');
           slogan.className = 'aem-slogan';
           slogan.textContent = '\u98de\u5427\uff0c\u671d\u5411\u6625\u5929';
-          chip.insertAdjacentElement('afterend', slogan);
         }
+        const body = document.querySelector('.aem-body');
+        if (body && slogan.parentElement !== body) body.appendChild(slogan);
         return chip;
       };
 
@@ -2770,7 +2837,7 @@ window.__ModuleLoader__.load({
         if (!fig) {
           fig = document.createElement('img');
           fig.className = 'aem-side-figure';
-          fig.src = '/aemeath-theme/side-figure.png?v=2';
+          fig.src = '/aemeath-theme/side-figure.png?v=4';
           fig.alt = '';
           fig.setAttribute('aria-hidden', 'true');
           root.insertBefore(fig, root.firstChild);
@@ -2780,7 +2847,7 @@ window.__ModuleLoader__.load({
         const stale = root.querySelectorAll('.aem-heart');
         for (let i = 0; i < stale.length; i += 1) stale[i].remove();
 
-        const clean = deco.querySelector('.aem-side-verse') && deco.querySelector('.aem-wall-btn') && deco.children.length === 2;
+        const clean = deco.querySelector('.aem-side-verse') && deco.querySelector('.aem-wall-btn') && deco.querySelector('.aem-glass-btn') && deco.children.length === 3;
         if (!clean) deco.innerHTML = HEART;
         let wall = deco.querySelector('.aem-wall-btn');
         if (!wall) {
@@ -2800,7 +2867,32 @@ window.__ModuleLoader__.load({
           });
           deco.appendChild(wall);
         }
-        const wallScene = Math.max(1, Math.min(SCENE_COUNT, Number(lookState.scene) || 1));
+        let glass = deco.querySelector('.aem-glass-btn');
+        if (!glass) {
+          glass = document.createElement('button');
+          glass.type = 'button';
+          glass.className = 'aem-wall-btn aem-glass-btn';
+          glass.textContent = '\u25D0';
+          glass.setAttribute('aria-label', '\u5207\u6362\u900f\u660e/\u767d\u5e95\u5361\u7247');
+          glass.addEventListener('click', function (event) {
+            event.stopPropagation();
+            const next = document.body.getAttribute('data-aem-glass') === 'white' ? '' : 'white';
+            if (next) document.body.setAttribute('data-aem-glass', next);
+            else document.body.removeAttribute('data-aem-glass');
+            try { window.localStorage.setItem('aem-glass-style', next || 'transparent'); } catch (error) {}
+            glass.title = next === 'white' ? '\u5f53\u524d\uff1a\u767d\u5e95\u5361\u7247\uff08\u70b9\u51fb\u5207\u56de\u900f\u660e\uff09' : '\u5f53\u524d\uff1a\u900f\u660e\u5361\u7247\uff08\u70b9\u51fb\u5207\u5230\u767d\u5e95\uff09';
+          });
+          deco.appendChild(glass);
+        }
+        try {
+          const saved = window.localStorage.getItem('aem-glass-style');
+          const wantWhite = saved === 'white';
+          const isWhite = document.body.getAttribute('data-aem-glass') === 'white';
+          if (wantWhite && !isWhite) document.body.setAttribute('data-aem-glass', 'white');
+          if (!wantWhite && isWhite) document.body.removeAttribute('data-aem-glass');
+          glass.title = wantWhite ? '\u5f53\u524d\uff1a\u767d\u5e95\u5361\u7247\uff08\u70b9\u51fb\u5207\u56de\u900f\u660e\uff09' : '\u5f53\u524d\uff1a\u900f\u660e\u5361\u7247\uff08\u70b9\u51fb\u5207\u5230\u767d\u5e95\uff09';
+        } catch (error) {}
+                const wallScene = Math.max(1, Math.min(SCENE_COUNT, Number(lookState.scene) || 1));
         wall.title = '切换壁纸（当前：' + (SCENE_LABELS[wallScene - 1] || '') + '）';
       };
 
@@ -3372,7 +3464,7 @@ window.__ModuleLoader__.load({
                 'div',
                 { className: 'aem-ctx' },
                 '上下文',
-                h('div', { className: 'aem-track' }, cells),
+                h('div', { className: 'aem-track' }, h('i', { style: { width: (percent === null ? 0 : Math.max(0, Math.min(100, percent))) + '%' } })),
                 h('span', { className: 'aem-pct' }, percent === null ? '--' : percent + '%'),
               ),
             ),
