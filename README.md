@@ -1,15 +1,15 @@
 # 爱弥斯 · 星辉终端（dsh-aemeath-theme）
 
-《鸣潮》爱弥斯主题的 DeepSeek Harness 插件：像素窗框、全息立绘卡、4K 开屏、五段视频背景，以及一整套星辉粉紫 UI。
+《鸣潮》爱弥斯主题的 DeepSeek Harness 插件：像素窗框、透明玻璃全息卡、圆形头像、可替换壁纸、4K 开屏，以及一整套星辉粉紫 UI。
 
-An unofficial, non-commercial fan theme for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — pixel window frame, holographic portrait card, 4K splash, five looping video backdrops and a starlight pink/cyan skin. Forked from [EITAOT/dsh-yeermu-theme](https://github.com/EITAOT/dsh-yeermu-theme).
+An unofficial, non-commercial fan theme for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — pixel window frame, clear glass dock cards, circular clickable portraits, a wallpaper / avatar manager, a 4K splash and a starlight pink/cyan skin. Forked from [EITAOT/dsh-yeermu-theme](https://github.com/EITAOT/dsh-yeermu-theme).
 
 [![Listed on ValtersIT IT Projects](https://www.valtersit.com/it-projects/badge.svg)](https://www.valtersit.com/it-projects/)
 
 ## 装之前
 
 - DSH `>= 0.2.2-rc.1`（`engines.dsh` 已声明）
-- 仓库约 50 MB，其中视频素材 34 MB、开屏 14 MB：**首次安装会克隆整个仓库**，慢是正常的
+- 仓库约 30 MB，其中开屏与背景视频约 25 MB：**首次安装会克隆整个仓库**，慢是正常的
 - 装完**需要重启一次**宿主，主题才会加载
 
 ## 安装
@@ -33,17 +33,28 @@ dsh plugin --profile <profile> add https://github.com/Lin-Liszt/dsh-aemeath-them
 | 模块 | 说明 |
 |---|---|
 | 像素窗框 | 顶部标题栏 + 三边框，纯浮层实现，不改应用视口 |
-| 侧栏 | 像素字标（Aemeath + HARNESS）与打字机状态条，九句台词按序轮替 |
-| 输入框下三块 | 左「日历 · 天气」、中「全息终端」（四张立绘点击轮换 + 实时 tok/s）、右「系统监控」 |
+| 侧栏 | 圆形立绘、台词与三个小按钮：◇ 切换壁纸、◐ 切换透明/白底卡片、＋ 打开壁纸与头像管理面板 |
+| 输入框下三块 | 左「时间 · 天气」、中「全息终端」（圆形头像点击轮换、余额、联络键、tok/s、上下文进度）、右「星语」（爱弥斯台词轮换） |
+| 玻璃卡片 | 卡片主体为清透玻璃，透明模式下标题栏也一起透底；点 ◐ 可切回原来的白底粉紫卡片 |
+| 壁纸 / 头像管理 | 点 ＋ 打开面板，分「壁纸」「头像」两个模块，可自行添加或删除；壁纸支持 mp4/webm 视频，头像支持 png/jpg/webp/gif |
+| 视频背景 | 内置 3 段（花海 1 / 爱弥斯-梦 / Anchored in love），走 Host 的 Range 流式路由，可在管理面板增删 |
+| 头像轮换 | 内置 3 张（紫色原图 / 猫耳兜帽 / 心形手势），点击圆形头像轮换，可在管理面板增删 |
 | 开屏动画 | 花海 4K 开屏，可点击或按键跳过 |
-| 视频背景 | 四段可选（花海 1 / 花海 2 / Springtide / Spring Reverie），走 Host 的 Range 流式路由 |
 | 消息气泡 | 粉紫青渐变描边 + 外发光，跟随深浅模式 |
 | 设置分区 | 设置 → 爱弥斯：界面不透明度、背景视频强度与压暗、影片选择、固定台词、开屏动画与声音，以及角色扮演开关 |
 | 上下文压缩面板 | 设置 → 爱弥斯 末尾；**需另装 [`billion-context-dsh`](https://www.npmjs.com/package/billion-context-dsh)**，未装则不渲染 |
 | 余额芯片 | 读 DSH 登录账号的钱包余额（Host 路由 `/aemeath-theme/balance`） |
 | 天气 | 固定坐标（广东东莞）的真实预报，来自 [Open-Meteo](https://open-meteo.com)，Host 侧缓存 10 分钟 |
 
-Host 侧路由（`index.js`）：`/aemeath-theme/{bg-1..4.mp4,boot.mp4,pixel-font,metrics,weather,balance,preset,persona,open-card,acp-config}`。视频与字体走 Range 流式响应，不做整文件读入。
+Host 侧路由（`index.js`）：`/aemeath-theme/{bg-1..3.mp4,boot.mp4,side-figure.png,pixel-font,metrics,weather,balance,preset,persona,open-card,acp-config,library,library/upload,library/delete,library/file}`。视频与字体走 Range 流式响应，不做整文件读入。
+
+## 自定义壁纸与头像
+
+- 打开方式：侧栏左下角 **＋**
+- 壁纸：添加 `mp4` 或 `webm` 视频；头像：添加 `png`、`jpg`、`webp` 或 `gif` 图片
+- 自定义文件保存在 `<DSH_HOME>/aemeath-theme/library/`（默认 `~/.dsh/aemeath-theme/library`），清单在同目录的 `library.json`
+- 删除内置项只在当前浏览器记住（`localStorage`），不会删掉包内资产；删除自定义项会同时删除磁盘文件
+- 每类至少保留一项
 
 ## 换天气坐标
 
@@ -58,8 +69,8 @@ Host 侧路由（`index.js`）：`/aemeath-theme/{bg-1..4.mp4,boot.mp4,pixel-fon
 ## 素材、署名与许可
 
 - 角色、世界观、台词与官方美术 © 库洛游戏（Kuro Games）
-- 背景视频与开屏壁纸均取自 Wallpaper Engine 创意工坊（应用 431960），作者为 B站 UP 主 **@炑月烟火**
-- 五段背景与开屏的创意工坊 ID、逐条溯源见 [CREDITS.md](CREDITS.md)
+- 背景视频、开屏与「爱弥斯-梦」底图取自 Wallpaper Engine 创意工坊（应用 431960），其中视频作者为 B站 UP 主 **@炑月烟火**
+- 逐条工坊 ID 与署名见 [CREDITS.md](CREDITS.md)
 - 本插件代码与样式：Fork 自 [EITAOT](https://github.com/EITAOT/dsh-yeermu-theme) 的曳尔沐主题，由 Evelyn 改造
 - 许可：[CC BY-NC 4.0](LICENSE) —— **禁止任何商业使用**
 
@@ -68,7 +79,8 @@ Host 侧路由（`index.js`）：`/aemeath-theme/{bg-1..4.mp4,boot.mp4,pixel-fon
 ## 已知限制
 
 - 目前没有仓库内的截图（商店页从 README 抽取，抽不到就只显示图标）
-- 50 MB 的仓库体积主要来自视频；不想要可以在装好后自行替换 `assets/` 里的同名文件
+- 仓库体积主要来自视频；不想要可以在装好后自行替换 `assets/` 里的同名文件，或在管理面板里换掉
+- 自定义上传文件存在本机 `~/.dsh/aemeath-theme/library/`，不会随仓库同步
 
 ## 开发
 

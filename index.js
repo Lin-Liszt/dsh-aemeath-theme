@@ -28,8 +28,6 @@ const SCENES = [
   [VIDEO_ROUTE, VIDEO_FILE],
   ['/aemeath-theme/bg-2.mp4', path.join(PACKAGE_ROOT, 'assets', 'bg-2.mp4')],
   ['/aemeath-theme/bg-3.mp4', path.join(PACKAGE_ROOT, 'assets', 'bg-3.mp4')],
-  ['/aemeath-theme/bg-4.mp4', path.join(PACKAGE_ROOT, 'assets', 'bg-4.mp4')],
-  ['/aemeath-theme/bg-5.mp4', path.join(PACKAGE_ROOT, 'assets', 'bg-5.mp4')],
   /* Boot animation: the 4K flower-field clip. */
   ['/aemeath-theme/boot.mp4', path.join(PACKAGE_ROOT, 'assets', 'boot.mp4')],
 ];
@@ -235,7 +233,7 @@ function guardOrigin(handler) {
  * @param {import('node:http').IncomingMessage} req request.
  * @param {import('node:http').ServerResponse} res response.
  */
-function serveVideo(req, res, file = VIDEO_FILE) {
+function serveVideo(req, res, file = VIDEO_FILE, contentType = 'video/mp4') {
   let stat;
   try {
     stat = fs.statSync(file);
@@ -247,7 +245,7 @@ function serveVideo(req, res, file = VIDEO_FILE) {
   const size = stat.size;
   const etag = '"' + size.toString(16) + '-' + Math.round(stat.mtimeMs).toString(16) + '"';
   const base = {
-    'Content-Type': 'video/mp4',
+    'Content-Type': contentType,
     'Accept-Ranges': 'bytes',
     'Cache-Control': 'no-cache',
     ETag: etag,
@@ -1073,6 +1071,92 @@ export function apply(ctx) {
           }
         },
       });
+      /* User library: list, upload, serve and delete custom wallpapers / avatars. */
+      const disposeLibrary = register({
+        kind: 'exact',
+        path: '/aemeath-theme/library',
+        handler: (req, res) => {
+          const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+          try {
+            const data = libRead();
+            const map = (e) => ({ id: e.id, label: e.label || '', url: '/aemeath-theme/library/file?id=' + encodeURIComponent(e.id) });
+            res.writeHead(200, headers);
+            res.end(JSON.stringify({ bg: data.bg.map(map), face: data.face.map(map) }));
+          } catch (error) { res.writeHead(500, headers); res.end(JSON.stringify({ ok: false, error: String(error) })); }
+        },
+      });
+      const disposeLibraryFile = register({
+        kind: 'exact',
+        path: '/aemeath-theme/library/file',
+        handler: (req, res) => {
+          try {
+            const id = new URL(req.url || '/', 'http://localhost').searchParams.get('id') || '';
+            const data = libRead();
+            const entry = data.bg.concat(data.face).filter(function (e) { return e.id === id; })[0];
+            if (!entry) { res.writeHead(404); res.end(); return; }
+            serveVideo(req, res, path.join(LIB_DIR, entry.file), libMime(path.extname(entry.file).slice(1)));
+          } catch (error) { if (!res.headersSent) res.writeHead(500); res.end(); }
+        },
+      });
+      const disposeLibraryUpload = register({
+        kind: 'exact',
+        path: '/aemeath-theme/library/upload',
+        handler: (req, res) => {
+          const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+          if (String(req.method ?? 'POST').toUpperCase() !== 'POST') { res.writeHead(405, headers); res.end('{}'); return; }
+          const url = new URL(req.url || '/', 'http://localhost');
+          const kind = url.searchParams.get('kind') === 'face' ? 'face' : 'bg';
+          const label = (url.searchParams.get('label') || '').slice(0, 60);
+          const mime = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+          const extMap = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
+          const ext = extMap[mime];
+          if (!ext || (kind === 'bg' && !/^video\//.test(mime)) || (kind === 'face' && !/^image\//.test(mime))) {
+            res.writeHead(400, headers); res.end(JSON.stringify({ ok: false, error: 'unsupported type' })); return;
+          }
+          const chunks = []; let total = 0;
+          req.on('data', function (chunk) { total += chunk.length; if (total > LIB_MAX) { req.destroy(); return; } chunks.push(chunk); });
+          req.on('end', function () {
+            try {
+              const id = kind + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+              const fileName = id + '.' + ext;
+              fs.mkdirSync(LIB_DIR, { recursive: true });
+              fs.writeFileSync(path.join(LIB_DIR, fileName), Buffer.concat(chunks));
+              const data = libRead();
+              (kind === 'face' ? data.face : data.bg).push({ id: id, label: label || (kind === 'face' ? '自定义头像' : '自定义壁纸'), file: fileName });
+              libWrite(data);
+              res.writeHead(200, headers);
+              res.end(JSON.stringify({ ok: true, id: id, url: '/aemeath-theme/library/file?id=' + encodeURIComponent(id) }));
+            } catch (error) { res.writeHead(500, headers); res.end(JSON.stringify({ ok: false, error: String(error) })); }
+          });
+        },
+      });
+      const disposeLibraryDelete = register({
+        kind: 'exact',
+        path: '/aemeath-theme/library/delete',
+        handler: (req, res) => {
+          const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+          if (String(req.method ?? 'POST').toUpperCase() !== 'POST') { res.writeHead(405, headers); res.end('{}'); return; }
+          let body = '';
+          req.setEncoding('utf8');
+          req.on('data', function (chunk) { body += chunk; if (body.length > 8192) req.destroy(); });
+          req.on('end', function () {
+            try {
+              const payload = JSON.parse(body || '{}');
+              const kind = payload.kind === 'face' ? 'face' : 'bg';
+              const id = String(payload.id || '');
+              const data = libRead();
+              const list = kind === 'face' ? data.face : data.bg;
+              const entry = list.filter(function (e) { return e.id === id; })[0];
+              if (!entry) { res.writeHead(404, headers); res.end(JSON.stringify({ ok: false, error: 'not found' })); return; }
+              if (kind === 'face') data.face = list.filter(function (e) { return e.id !== id; });
+              else data.bg = list.filter(function (e) { return e.id !== id; });
+              libWrite(data);
+              try { fs.unlinkSync(path.join(LIB_DIR, entry.file)); } catch (error) {}
+              res.writeHead(200, headers); res.end(JSON.stringify({ ok: true }));
+            } catch (error) { res.writeHead(500, headers); res.end(JSON.stringify({ ok: false, error: String(error) })); }
+          });
+        },
+      });
       /* Early boot: cover the shell's startup page with the wallpaper + progress bar. Guarded:
        * if the contribution or the script ever fails, the stock boot stays as-is. */
       try {
@@ -1102,9 +1186,34 @@ export function apply(ctx) {
         disposePersona();
         disposeOpenCard();
         disposePrefs();
+        disposeLibrary();
+        disposeLibraryFile();
+        disposeLibraryUpload();
+        disposeLibraryDelete();
         sampler.dispose();
       };
     });
   });
 }
 
+
+/* User library: extra wallpapers and dock avatars live under DSH_HOME, not in the package. */
+const LIB_DIR = path.join(process.env.DSH_HOME || path.join(os.homedir(), '.dsh'), 'aemeath-theme', 'library');
+const LIB_META = path.join(LIB_DIR, 'library.json');
+const LIB_MAX = 200 * 1024 * 1024;
+function libRead() {
+  try {
+    const j = JSON.parse(fs.readFileSync(LIB_META, 'utf8'));
+    return { bg: Array.isArray(j.bg) ? j.bg : [], face: Array.isArray(j.face) ? j.face : [] };
+  } catch (error) {
+    return { bg: [], face: [] };
+  }
+}
+function libWrite(data) {
+  fs.mkdirSync(LIB_DIR, { recursive: true });
+  fs.writeFileSync(LIB_META, JSON.stringify(data, null, 2), 'utf8');
+}
+function libMime(ext) {
+  const table = { mp4: 'video/mp4', webm: 'video/webm', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
+  return table[String(ext).toLowerCase()] || 'application/octet-stream';
+}
