@@ -2772,6 +2772,24 @@ window.__ModuleLoader__.load({
       'html body .aem-lib-add{width:100%;padding:8px;border-radius:10px;border:1px dashed #c9a6f0;background:rgba(255,255,255,.7);color:#7a5a9a;font-size:12px;cursor:pointer}',
       'html body .aem-lib-add:hover{background:rgba(242,169,206,.15)}',
       'html body .aem-lib-empty{padding:20px;text-align:center;color:#9a8ea2;font-size:12px}',
+      /* composer: pink-blue gradient, selectors work inside isolated realms too */
+      ':is([data-composer-card], [data-composer-seat] [class*="_card"], [data-conversation-region="composer"] [class*="_card"]){',
+      '  background:linear-gradient(105deg,rgba(246,182,212,.95) 0%,rgba(201,166,240,.92) 52%,rgba(143,220,240,.95) 100%) !important;',
+      '  border:1px solid rgba(255,255,255,.82) !important;border-radius:18px !important;',
+      '  -webkit-backdrop-filter:blur(10px) saturate(130%) !important;backdrop-filter:blur(10px) saturate(130%) !important;',
+      '  color:#3a1f33 !important;caret-color:#8a3f6a !important;',
+      '  box-shadow:0 12px 34px -16px rgba(58,31,51,.5),inset 0 1px 0 rgba(255,255,255,.85),0 0 26px -14px rgba(242,169,206,.85) !important}',
+      ':is([data-composer-card], [data-composer-seat] [class*="_card"], [data-conversation-region="composer"] [class*="_card"]):focus-within{',
+      '  box-shadow:0 14px 38px -16px rgba(58,31,51,.55),inset 0 1px 0 rgba(255,255,255,.9),0 0 30px -12px rgba(242,169,206,.95) !important}',
+      ':is([data-composer-card], [data-composer-seat] [class*="_card"], [data-conversation-region="composer"] [class*="_card"]) [class*="_placeholder"], :is([data-composer-card], [data-composer-seat] [class*="_card"], [data-conversation-region="composer"] [class*="_card"]) [contenteditable="true"]{color:rgba(58,31,51,.55) !important}',
+      ':is([data-composer-card], [data-composer-seat] [class*="_card"], [data-conversation-region="composer"] [class*="_card"]) button{',
+      '  background:rgba(255,255,255,.5) !important;border:1px solid rgba(255,255,255,.7) !important;color:#3a1f33 !important;',
+      '  border-radius:10px !important;box-shadow:none !important}',
+      ':is([data-composer-card], [data-composer-seat] [class*="_card"], [data-conversation-region="composer"] [class*="_card"]) button[class*="_add"]{border-radius:999px !important;background:rgba(255,255,255,.5) !important;',
+      '  border:1px solid rgba(255,255,255,.75) !important;color:#3a1f33 !important}',
+      ':is([data-composer-card], [data-composer-seat] [class*="_card"], [data-conversation-region="composer"] [class*="_card"]) button[class*="_primary"]{border-radius:999px !important;border:0 !important;',
+      '  background:linear-gradient(135deg,#ff8fbe 0%,#c9a6f0 52%,#6fdcff 100%) !important;color:#fff !important;',
+      '  box-shadow:0 0 18px -4px rgba(242,169,206,.9) !important}',
     ].join('\n');
 
 
@@ -2997,6 +3015,51 @@ window.__ModuleLoader__.load({
           .catch(function () { addBtn.disabled = false; addBtn.textContent = '\u4e0a\u4f20\u5931\u8d25\uff0c\u91cd\u8bd5'; });
       });
       render();
+    }
+    /* Inline-style the composer card (works even if CSS selector scoping differs in a release). */
+    function mountComposerLook() {
+      if (typeof document === 'undefined') return;
+      const paint = function () {
+        const cards = [];
+        const edits = document.querySelectorAll('[contenteditable="true"], textarea');
+        for (let i = 0; i < edits.length; i += 1) {
+          const ed = edits[i];
+          const card = ed.closest ? ed.closest('[data-composer-card], [class*="_card"]') : null;
+          if (card && cards.indexOf(card) === -1) cards.push(card);
+        }
+        cards.forEach(function (card) {
+          card.style.setProperty('background', 'linear-gradient(105deg,rgba(246,182,212,.95) 0%,rgba(201,166,240,.92) 52%,rgba(143,220,240,.95) 100%)', 'important');
+          card.style.setProperty('border', '1px solid rgba(255,255,255,.82)', 'important');
+          card.style.setProperty('border-radius', '18px', 'important');
+          card.style.setProperty('color', '#3a1f33', 'important');
+          card.style.setProperty('box-shadow', '0 12px 34px -16px rgba(58,31,51,.5), inset 0 1px 0 rgba(255,255,255,.85), 0 0 26px -14px rgba(242,169,206,.85)', 'important');
+          card.style.setProperty('caret-color', '#8a3f6a', 'important');
+          const phs = card.querySelectorAll('[class*="_placeholder"]');
+          for (let j = 0; j < phs.length; j += 1) phs[j].style.setProperty('color', 'rgba(58,31,51,.55)', 'important');
+          const eds = card.querySelectorAll('[contenteditable="true"], textarea');
+          for (let k = 0; k < eds.length; k += 1) eds[k].style.setProperty('color', '#3a1f33', 'important');
+          const btns = card.querySelectorAll('button');
+          for (let b = 0; b < btns.length; b += 1) {
+            const btn = btns[b];
+            const cls = String(btn.className || '');
+            if (cls.indexOf('_primary') !== -1) {
+              btn.style.setProperty('background', 'linear-gradient(135deg,#ff8fbe 0%,#c9a6f0 52%,#6fdcff 100%)', 'important');
+              btn.style.setProperty('color', '#fff', 'important');
+              btn.style.setProperty('border', '0', 'important');
+              btn.style.setProperty('border-radius', '999px', 'important');
+              btn.style.setProperty('box-shadow', '0 0 18px -4px rgba(242,169,206,.9)', 'important');
+            } else {
+              btn.style.setProperty('background', 'rgba(255,255,255,.45)', 'important');
+              btn.style.setProperty('color', '#3a1f33', 'important');
+              btn.style.setProperty('border', '1px solid rgba(255,255,255,.65)', 'important');
+              btn.style.setProperty('border-radius', cls.indexOf('_add') !== -1 ? '999px' : '10px', 'important');
+            }
+          }
+        });
+      };
+      paint();
+      if (mountComposerLook.timer) clearInterval(mountComposerLook.timer);
+      mountComposerLook.timer = setInterval(paint, 800);
     }
     function mountSideDeco() {
       if (typeof document === 'undefined') return;
@@ -4363,6 +4426,7 @@ window.__ModuleLoader__.load({
             const dispose = mountBackdrop();
             setTimeout(mountBalanceChip, 1500);
             setTimeout(mountSideDeco, 1200);
+        setTimeout(mountComposerLook, 1300);
             setTimeout(mountHeaderClean, 900);
             return dispose;
           });
