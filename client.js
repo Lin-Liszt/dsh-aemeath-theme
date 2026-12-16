@@ -1008,6 +1008,8 @@ window.__ModuleLoader__.load({
         wrap.appendChild(veil);
 
         document.body.insertBefore(wrap, document.body.firstChild);
+        /* Apply the stored video strength and veil right away, not only after the first look change. */
+        applyBackdropLook(lookState);
 
         /* Whole-window frame: our own fixed overlay, above the app but click-through. */
         frame = document.createElement('div');
@@ -2740,7 +2742,7 @@ window.__ModuleLoader__.load({
       '  letter-spacing:.06em !important;background-image:linear-gradient(95deg,#ff8fb8 0%,#f2a9ce 45%,#c9a6f0 75%,#8fdcf0 100%) !important;',
       '  -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;',
       '  -webkit-text-fill-color:transparent !important;text-shadow:none !important;',
-      '  filter:drop-shadow(0 1px 1px rgba(255,255,255,.65)) drop-shadow(0 0 6px rgba(242,169,206,.55))}',
+      '  filter:none !important}',
       /* transparent mode: no white rim on the circular avatar */
       'html body:not([data-aem-glass="white"]) .aem-well{border:0 !important;',
       '  box-shadow:0 6px 16px -8px rgba(20,30,60,.55) !important}',
@@ -2790,6 +2792,24 @@ window.__ModuleLoader__.load({
       ':is([data-composer-card], [data-composer-seat] [class*="_card"], [data-conversation-region="composer"] [class*="_card"]) button[class*="_primary"]{border-radius:999px !important;border:0 !important;',
       '  background:linear-gradient(135deg,#ff8fbe 0%,#c9a6f0 52%,#6fdcff 100%) !important;color:#fff !important;',
       '  box-shadow:0 0 18px -4px rgba(242,169,206,.9) !important}',
+      /* liquid glass mode: refraction via SVG displacement + blur + specular rim */
+      'html body[data-aem-glass="liquid"] .aem-pan,html body[data-aem-glass="liquid"] .aem-win{',
+      '  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 42%,rgba(190,230,255,.08) 100%) !important;',
+      '  border:1px solid rgba(255,255,255,.62) !important;border-radius:22px !important;',
+      '  -webkit-backdrop-filter:url(#aem-liquid) blur(0.9px) saturate(165%) !important;backdrop-filter:url(#aem-liquid) blur(0.9px) saturate(165%) !important;',
+      '  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 8px rgba(120,160,220,.35),inset 3px 0 8px rgba(255,255,255,.3),inset -3px 0 8px rgba(143,220,240,.3),0 18px 46px -22px rgba(10,20,40,.6),0 0 32px -14px rgba(255,255,255,.85) !important}',
+      'html body[data-aem-glass="liquid"] .aem-pan-bar,html body[data-aem-glass="liquid"] .aem-bar{',
+      '  background:transparent !important;border-bottom:0 !important;box-shadow:none !important;',
+      '  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;', 
+      '  color:#ffffff !important;text-shadow:0 1px 3px rgba(8,16,36,.55) !important}',
+      'html body[data-aem-glass="liquid"] .aem-title{color:#ffffff !important}',
+      'html body[data-aem-glass="liquid"] :is([data-composer-card], [data-composer-seat] [class*="_card"], [data-conversation-region="composer"] [class*="_card"]){',
+      '  background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(190,235,255,.08)) !important;',
+      '  border:1px solid rgba(255,255,255,.65) !important;border-radius:22px !important;',
+      '  -webkit-backdrop-filter:url(#aem-liquid) blur(0.9px) saturate(165%) !important;backdrop-filter:url(#aem-liquid) blur(0.9px) saturate(165%) !important;',
+      '  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 8px rgba(120,160,220,.35),inset 3px 0 8px rgba(255,255,255,.3),inset -3px 0 8px rgba(143,220,240,.3),0 18px 46px -22px rgba(10,20,40,.6),0 0 32px -14px rgba(255,255,255,.85) !important}',
+      '.aem-glass-btn{left:46px !important}',
+      '.aem-lib-btn{left:78px !important}',
     ].join('\n');
 
 
@@ -3016,6 +3036,29 @@ window.__ModuleLoader__.load({
       });
       render();
     }
+    function glassModeLabel(mode) {
+      return mode === 'liquid' ? '\u6db2\u6001\u73bb\u7483' : '\u767d\u5e95';
+    }
+    /* Inject a displacement filter so backdrop-filter gets a real refraction, not just blur. */
+    function ensureLiquidFilter() {
+      if (typeof document === 'undefined') return;
+      const roots = [document];
+      const cards = document.querySelectorAll('.aem-pan, .aem-win, [data-composer-card], [data-composer-seat] [class*="_card"]');
+      for (let i = 0; i < cards.length; i += 1) {
+        const r = cards[i].getRootNode ? cards[i].getRootNode() : null;
+        if (r && r !== document && r.host && roots.indexOf(r) === -1) roots.push(r);
+      }
+      roots.forEach(function (root) {
+        const host = root === document ? (document.body || document.documentElement) : root;
+        if (!host || !host.querySelector || host.querySelector('#aem-liquid-svg')) return;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.id = 'aem-liquid-svg';
+        svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+        svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+        svg.innerHTML = '<filter id="aem-liquid" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="1.2" result="s"/><feDisplacementMap in="SourceGraphic" in2="s" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>';
+        host.appendChild(svg);
+      });
+    }
     /* Inline-style the composer card (works even if CSS selector scoping differs in a release). */
     function mountComposerLook() {
       if (typeof document === 'undefined') return;
@@ -3027,13 +3070,27 @@ window.__ModuleLoader__.load({
           const card = ed.closest ? ed.closest('[data-composer-card], [class*="_card"]') : null;
           if (card && cards.indexOf(card) === -1) cards.push(card);
         }
+        const glassMode = (document.body.getAttribute('data-aem-glass') || '');
+        const liquid = glassMode === 'liquid';
+        ensureLiquidFilter();
         cards.forEach(function (card) {
-          card.style.setProperty('background', 'linear-gradient(105deg,rgba(246,182,212,.95) 0%,rgba(201,166,240,.92) 52%,rgba(143,220,240,.95) 100%)', 'important');
-          card.style.setProperty('border', '1px solid rgba(255,255,255,.82)', 'important');
-          card.style.setProperty('border-radius', '18px', 'important');
           card.style.setProperty('color', '#3a1f33', 'important');
-          card.style.setProperty('box-shadow', '0 12px 34px -16px rgba(58,31,51,.5), inset 0 1px 0 rgba(255,255,255,.85), 0 0 26px -14px rgba(242,169,206,.85)', 'important');
           card.style.setProperty('caret-color', '#8a3f6a', 'important');
+          if (liquid) {
+            card.style.setProperty('background', 'linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(190,235,255,.08))', 'important');
+            card.style.setProperty('border', '1px solid rgba(255,255,255,.65)', 'important');
+            card.style.setProperty('border-radius', '22px', 'important');
+            card.style.setProperty('box-shadow', 'inset 0 1px 1px rgba(255,255,255,.9), inset 0 -2px 8px rgba(120,160,220,.35), inset 3px 0 8px rgba(255,255,255,.3), inset -3px 0 8px rgba(143,220,240,.3), 0 18px 46px -22px rgba(10,20,40,.6), 0 0 32px -14px rgba(255,255,255,.85)', 'important');
+            card.style.setProperty('backdrop-filter', 'url(#aem-liquid) blur(0.9px) saturate(165%)', 'important');
+            card.style.setProperty('-webkit-backdrop-filter', 'url(#aem-liquid) blur(0.9px) saturate(165%)', 'important');
+          } else {
+            card.style.setProperty('background', 'linear-gradient(105deg,rgba(246,182,212,.95) 0%,rgba(201,166,240,.92) 52%,rgba(143,220,240,.95) 100%)', 'important');
+            card.style.setProperty('border', '1px solid rgba(255,255,255,.82)', 'important');
+            card.style.setProperty('border-radius', '18px', 'important');
+            card.style.setProperty('box-shadow', '0 12px 34px -16px rgba(58,31,51,.5), inset 0 1px 0 rgba(255,255,255,.85), 0 0 26px -14px rgba(242,169,206,.85)', 'important');
+            card.style.setProperty('backdrop-filter', 'none', 'important');
+            card.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
+          }
           const phs = card.querySelectorAll('[class*="_placeholder"]');
           for (let j = 0; j < phs.length; j += 1) phs[j].style.setProperty('color', 'rgba(58,31,51,.55)', 'important');
           const eds = card.querySelectorAll('[contenteditable="true"], textarea');
@@ -3059,7 +3116,7 @@ window.__ModuleLoader__.load({
       };
       paint();
       if (mountComposerLook.timer) clearInterval(mountComposerLook.timer);
-      mountComposerLook.timer = setInterval(paint, 800);
+      mountComposerLook.timer = setInterval(paint, 500);
     }
     function mountSideDeco() {
       if (typeof document === 'undefined') return;
@@ -3120,14 +3177,14 @@ window.__ModuleLoader__.load({
           glass.type = 'button';
           glass.className = 'aem-wall-btn aem-glass-btn';
           glass.textContent = '\u25D0';
-          glass.setAttribute('aria-label', '\u5207\u6362\u900f\u660e/\u767d\u5e95\u5361\u7247');
+          glass.setAttribute('aria-label', '\u5207\u6362\u5361\u7247\u6837\u5f0f\uff08\u767d\u5e95/\u6db2\u6001\u73bb\u7483\uff09');
           glass.addEventListener('click', function (event) {
             event.stopPropagation();
-            const next = document.body.getAttribute('data-aem-glass') === 'white' ? '' : 'white';
-            if (next) document.body.setAttribute('data-aem-glass', next);
-            else document.body.removeAttribute('data-aem-glass');
-            try { window.localStorage.setItem('aem-glass-style', next || 'transparent'); } catch (error) {}
-            glass.title = next === 'white' ? '\u5f53\u524d\uff1a\u767d\u5e95\u5361\u7247\uff08\u70b9\u51fb\u5207\u56de\u900f\u660e\uff09' : '\u5f53\u524d\uff1a\u900f\u660e\u5361\u7247\uff08\u70b9\u51fb\u5207\u5230\u767d\u5e95\uff09';
+            const current = document.body.getAttribute('data-aem-glass') || '';
+            const next = current === 'white' ? 'liquid' : 'white';
+            document.body.setAttribute('data-aem-glass', next);
+            try { window.localStorage.setItem('aem-glass-style', next); } catch (error) {}
+            glass.title = '\u5f53\u524d\uff1a' + glassModeLabel(next) + '\uff08\u70b9\u51fb\u5207\u6362\uff1a\u767d\u5e95 \u2194 \u6db2\u6001\u73bb\u7483\uff09';
           });
           deco.appendChild(glass);
         }
@@ -3142,13 +3199,15 @@ window.__ModuleLoader__.load({
           libBtn.addEventListener('click', function (event) { event.stopPropagation(); openLibraryPanel(); });
           deco.appendChild(libBtn);
         }
+        /* Inline positions: keep the three buttons side by side even where the stylesheet scope differs. */
+        wall.style.left = '14px'; wall.style.bottom = '96px';
+        glass.style.left = '46px'; glass.style.bottom = '96px';
+        libBtn.style.left = '78px'; libBtn.style.bottom = '96px';
         try {
           const saved = window.localStorage.getItem('aem-glass-style');
-          const wantWhite = saved === 'white';
-          const isWhite = document.body.getAttribute('data-aem-glass') === 'white';
-          if (wantWhite && !isWhite) document.body.setAttribute('data-aem-glass', 'white');
-          if (!wantWhite && isWhite) document.body.removeAttribute('data-aem-glass');
-          glass.title = wantWhite ? '\u5f53\u524d\uff1a\u767d\u5e95\u5361\u7247\uff08\u70b9\u51fb\u5207\u56de\u900f\u660e\uff09' : '\u5f53\u524d\uff1a\u900f\u660e\u5361\u7247\uff08\u70b9\u51fb\u5207\u5230\u767d\u5e95\uff09';
+          const wanted = saved === 'liquid' ? 'liquid' : 'white';
+          document.body.setAttribute('data-aem-glass', wanted);
+          glass.title = '\u5f53\u524d\uff1a' + glassModeLabel(wanted) + '\uff08\u70b9\u51fb\u5207\u6362\uff1a\u767d\u5e95 \u2194 \u6db2\u6001\u73bb\u7483\uff09';
         } catch (error) {}
                 const wallScene = Math.max(1, Math.min(SCENE_LIST.length, Number(lookState.scene) || 1));
         wall.title = '切换壁纸（当前：' + ((SCENE_LIST[wallScene - 1] || {}).label || '') + '）';
@@ -4053,6 +4112,12 @@ window.__ModuleLoader__.load({
         };
       }, []);
 
+      React.useEffect(function () {
+        const listener = function (nextLook) { setLook(Object.assign({}, nextLook)); };
+        lookSubscribers.add(listener);
+        return function () { lookSubscribers.delete(listener); };
+      }, []);
+
       function commit(next) {
         lookState = next;
         setLook(next);
@@ -4061,7 +4126,7 @@ window.__ModuleLoader__.load({
       }
 
       function update(key, value) {
-        const next = Object.assign({}, look, {});
+        const next = Object.assign({}, look, lookState, {});
         next[key] = value;
         commit(next);
       }
@@ -4406,6 +4471,7 @@ window.__ModuleLoader__.load({
             });
           }
           applyLook(lookState);
+          ensureLiquidFilter();
           restartPhaseTimer();
           ctx.effect(function () {
             return function () {
@@ -4426,7 +4492,7 @@ window.__ModuleLoader__.load({
             const dispose = mountBackdrop();
             setTimeout(mountBalanceChip, 1500);
             setTimeout(mountSideDeco, 1200);
-        setTimeout(mountComposerLook, 1300);
+        setTimeout(mountComposerLook, 400);
             setTimeout(mountHeaderClean, 900);
             return dispose;
           });

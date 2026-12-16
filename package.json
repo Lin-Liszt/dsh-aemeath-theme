@@ -1,8 +1,8 @@
 {
   "name": "dsh-aemeath-theme",
-  "version": "1.9.15",
+  "version": "1.9.16",
   "type": "module",
-  "description": "Aemeath (Wuthering Waves) terminal theme for DSH: pixel window frame, clear glass dock cards with a white-card toggle, circular clickable portraits, three looping backdrops, a 4K splash, and a wallpaper / avatar manager.",
+  "description": "Aemeath (Wuthering Waves) terminal theme for DSH: pixel window frame, dock cards with a white-card / refractive liquid-glass switch, circular clickable portraits, three looping backdrops, a 4K splash, and a wallpaper / avatar manager.",
   "license": "CC-BY-NC-4.0",
   "exports": {
     ".": "./index.js",
