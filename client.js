@@ -324,8 +324,8 @@ window.__ModuleLoader__.load({
       '  box-shadow:0 0 6px rgba(101,228,232,.75) !important}',
       /* Thicker title-bar band across the top edge, embossed like the reference chrome. */
       '#aem-frame .aem-frame-top{position:absolute;left:0;right:0;top:0;height:40px;',
-      '  background:rgba(255,255,255,.10) !important;',
-      '  border-bottom:1px solid rgba(255,255,255,.6) !important;',
+      '  background:transparent !important;',
+      '  border-bottom:0 !important;',
       '  box-shadow:none !important}',
       /* Left icon square, like the window icon in the reference title bar. */
       '#aem-frame .aem-frame-avatar{position:absolute;left:9px;top:10px;width:20px;height:20px;',
@@ -1040,13 +1040,7 @@ window.__ModuleLoader__.load({
         winctlBack.className = 'aem-winctl-back';
         bar.appendChild(winctlBack);
 
-        const statusPlate = document.createElement('div');
-        statusPlate.className = 'aem-status';
-        const statusText = document.createElement('span');
-        statusText.textContent = clampStatus(lookState.status) || pickLine(phaseName);
-        statusText.style.color = PHASES_AEMEATH[phaseName].color;
-        statusPlate.appendChild(statusText);
-        bar.appendChild(statusPlate);
+        /* Status plate removed: the top rotating-line box must never be built. */
 
         /*
          * Dial key. Lives in the frame's status plate, not in the composer dock: the dock's slot is
