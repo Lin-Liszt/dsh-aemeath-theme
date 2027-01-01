@@ -8,7 +8,7 @@ An unofficial, non-commercial fan theme for [DeepSeek Harness](https://github.co
 
 ## 装之前
 
-- DSH `>= 0.2.2-rc.1`（`engines.dsh` 已声明）
+- DSH `>= 0.2.2-rc.1`，已兼容 `0.4.0-rc.2`（`engines.dsh` 已声明）
 - 仓库约 30 MB，其中开屏与背景视频约 25 MB：**首次安装会克隆整个仓库**，慢是正常的
 - 装完**需要重启一次**宿主，主题才会加载
 
